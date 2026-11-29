@@ -252,7 +252,7 @@ result, err = client.Transcribe(ctx, "https://example.com/audio.mp3", stt.Transc
               <td>
                 <code>false</code>
               </td>
-              <td>Add-on, +$0.01/hr: strong profanity masked (<code>s***</code>)</td>
+              <td>Free: strong profanity masked (<code>s***</code>)</td>
             </tr>
             <tr>
               <td>
@@ -288,7 +288,7 @@ result, err = client.Transcribe(ctx, "https://example.com/audio.mp3", stt.Transc
               <td>
                 <code>false</code>
               </td>
-              <td>Add-on, +$0.08/hr: names, organisations, places, addresses, dates and identifying numbers replaced in every format</td>
+              <td>Add-on, +$0.04/hr: names, organisations, places, addresses, dates and identifying numbers replaced in every format</td>
             </tr>
             <tr>
               <td>
@@ -324,7 +324,7 @@ result, err = client.Transcribe(ctx, "https://example.com/audio.mp3", stt.Transc
               <td>
                 <code>false</code>
               </td>
-              <td>Add-on, +$0.08/hr: <code>result.Entities</code> (type, text, start, end)</td>
+              <td>Add-on, +$0.04/hr: <code>result.Entities</code> (type, text, start, end)</td>
             </tr>
             <tr>
               <td>
