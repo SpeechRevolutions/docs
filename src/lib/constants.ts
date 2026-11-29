@@ -19,18 +19,18 @@ export const PRICING = {
 /** Batch add-ons, per audio hour, charged only on requests that turn them on. */
 export const ADD_ONS = [
   { option: "speaker_labels", name: "Speaker diarization", perHour: 0.02 },
-  { option: "custom_vocabulary", name: "Keyterms prompting", perHour: 0.05 },
+  { option: "custom_vocabulary", name: "Keyterms prompting", perHour: 0.02 },
   { option: "summarize", name: "Summarization", perHour: 0.02 },
-  { option: "filter_profanity", name: "Profanity filter", perHour: 0.01 },
+  { option: "filter_profanity", name: "Profanity filter", perHour: 0 },
   { option: "known_speakers", name: "Speaker identification", perHour: 0.02 },
-  { option: "redact_pii", name: "PII redaction", perHour: 0.08 },
-  { option: "entity_detection", name: "Entity detection", perHour: 0.08 },
+  { option: "redact_pii", name: "PII redaction", perHour: 0.04 },
+  { option: "entity_detection", name: "Entity detection", perHour: 0.04 },
 ] as const;
 
 /** Streaming add-ons, per session hour (session options in session.update). */
 export const STREAMING_ADD_ONS = [
-  { option: "redact_pii", name: "PII redaction", perHour: 0.12 },
-  { option: "voiceprint", name: "Voice focus", perHour: 0.1 },
+  { option: "redact_pii", name: "PII redaction", perHour: 0.06 },
+  { option: "voiceprint", name: "Voice focus", perHour: 0.05 },
 ] as const;
 
 /**

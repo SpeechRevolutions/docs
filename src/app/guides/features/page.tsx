@@ -111,8 +111,7 @@ export default function FeaturesPage() {
                 <code>false</code>
               </td>
               <td>
-                Masks strong profanity (<code>s***</code>) in every output format. Add-on, +$
-                {ADD_ONS[3].perHour.toFixed(2)}/hr
+                Masks strong profanity (<code>s***</code>) in every output format. Free
               </td>
             </tr>
             <tr>
