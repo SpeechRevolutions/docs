@@ -23,11 +23,11 @@ export default function StreamingPage() {
         instead: it is faster, cheaper and more accurate on a whole file.
       </p>
 
-      <Callout title="Early access" tone="tip">
+      <Callout title="Pricing" tone="tip">
         <p>
           Streaming is ${PRICING.streamingPerHour.toFixed(2)} per session hour, billed by the
-          second, with keyterms included. It is in early access: the API below is stable, and
-          we&apos;d like to hear how you use it.
+          second, with keyterms included. Any API key can stream; each account runs up to five
+          sessions at once by default.
         </p>
       </Callout>
 
