@@ -246,6 +246,17 @@ print(dg["results"]["channels"][0]["alternatives"][0]["transcript"])`}
         <Link href="/cookbook#pin-language">pinning the language</Link>.
       </p>
 
+      <h2>Live streaming</h2>
+      <p>
+        Everything above is pre-recorded audio. For Deepgram&apos;s live WebSocket API, the
+        migration is a URL change: <code>wss://api.speechrevolutions.com/v1/listen</code> speaks
+        Deepgram&apos;s streaming protocol, so a Deepgram streaming client, LiveKit&apos;s{" "}
+        <code>deepgram.STT</code>, Pipecat&apos;s <code>DeepgramSTTService</code> or Vapi keeps
+        working with your Speech Revolutions key. See{" "}
+        <Link href="/api-reference/deepgram-compatible">Deepgram-compatible streaming</Link>, or{" "}
+        <Link href="/streaming">real-time streaming</Link> for our own protocol and SDKs.
+      </p>
+
       <h2>Side by side</h2>
       <p>
         Diarized transcription, before and after. The &quot;before&quot; examples use{" "}

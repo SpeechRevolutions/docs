@@ -18,7 +18,7 @@ export default function StreamingPage() {
       <h1>Real-time streaming</h1>
       <p>
         Stream live audio over a WebSocket and get text back as people speak: a partial for the
-        open utterance about four times a second, and a final about a second after each utterance
+        open utterance about three times a second, and a final about a second after each utterance
         ends. For recorded files, use <Link href="/getting-started">batch transcription</Link>{" "}
         instead: it is faster, cheaper and more accurate on a whole file.
       </p>
@@ -66,7 +66,7 @@ const client = new SpeechRevolutions(); // reads SPEECHREVOLUTIONS_API_KEY
 const result = await client.streamFile("meeting.mp3", {
   language: "en",
   onEvent: (e) => {
-    if (e.type === "final") console.log(\`[\${e.start}-\${e.end}] \${e.text}\`);
+    if (e.type === "final") console.log(\`[\${e.start.toFixed(2)}-\${e.end.toFixed(2)}] \${e.text}\`);
   },
 });
 console.log(result.text);`,
@@ -208,10 +208,20 @@ Console.WriteLine($"{result.JobId} {result.Text}");`,
               <td>The session started. The job id is the billing id and the resume handle.</td>
             </tr>
             <tr>
+              <td><code>session.resumed</code></td>
+              <td><code>job_id</code>, <code>resume_from_ms</code></td>
+              <td>A dropped session reconnected. Re-send your audio from <code>resume_from_ms</code> (the SDKs do this).</td>
+            </tr>
+            <tr>
+              <td><code>audio.committed</code></td>
+              <td><code>through_ms</code></td>
+              <td>Audio before this point is safely received; a client may drop it from its replay buffer.</td>
+            </tr>
+            <tr>
               <td><code>transcription.partial</code></td>
               <td><code>index</code>, <code>text</code>, <code>stable</code>, <code>audio_s</code></td>
               <td>
-                The open utterance so far, about four times a second. It replaces the previous
+                The open utterance so far, about three times a second. It replaces the previous
                 partial with the same <code>index</code>; the first <code>stable</code> characters
                 won&apos;t change.
               </td>
@@ -245,14 +255,24 @@ Console.WriteLine($"{result.JobId} {result.Text}");`,
               <td>The language, when you didn&apos;t set one. Earlier finals are revised into it.</td>
             </tr>
             <tr>
+              <td><code>language.unsupported</code></td>
+              <td><code>language</code>, <code>index</code></td>
+              <td>The audio is in a language streaming doesn&apos;t transcribe yet.</td>
+            </tr>
+            <tr>
               <td><code>voice_focus</code></td>
               <td><code>active</code></td>
               <td>Answer to a <code>voiceprint</code> or <code>capture_voiceprint</code> option: whether the stream is locked to the voice.</td>
             </tr>
             <tr>
               <td><code>transcription.done</code></td>
-              <td><code>text</code></td>
+              <td><code>text</code>; <code>voiceprint</code>, <code>voiceprint_quality</code> with <code>capture_voiceprint</code></td>
               <td>All finals joined. The session is over.</td>
+            </tr>
+            <tr>
+              <td><code>warning</code></td>
+              <td><code>warning</code></td>
+              <td>Something you asked for is not in effect, e.g. voice focus unavailable; the session carries on.</td>
             </tr>
             <tr>
               <td><code>error</code></td>
@@ -263,9 +283,10 @@ Console.WriteLine($"{result.JobId} {result.Text}");`,
         </table>
       </div>
       <p>
-        Every SDK delivers these to an <code>on_event</code> callback, and also lets you iterate them
-        (<code>for e in session</code> in Python, <code>for await</code> in JavaScript,{" "}
-        <code>session.Events</code> in C#).
+        Every SDK delivers these to an <code>on_event</code> callback (<code>OnEvent</code> in Go and
+        C#). Python, JavaScript and C# also let you iterate them: <code>for e in session</code>,{" "}
+        <code>for await (const e of session)</code> and{" "}
+        <code>await foreach (var e in session.Events.ReadAllAsync())</code>.
       </p>
 
       <h2 id="options">Session options</h2>
@@ -309,7 +330,7 @@ Console.WriteLine($"{result.JobId} {result.Text}");`,
               <td>—</td>
               <td>
                 Voice focus: lock the stream to one enrolled voice, so other people and background voices
-                are left out. Get a voiceprint by sending <code>capture_voiceprint: true</code> in an
+                are left out of the finals (partials may still show them). Get a voiceprint by sending <code>capture_voiceprint: true</code> in an
                 earlier session (<code>transcription.done</code> returns it with a quality rating; capture
                 again until it is <code>ok</code>). You keep the voiceprint; we keep none after the session. A{" "}
                 <code>voice_focus</code> event says whether the lock is active, and only an active lock is
@@ -432,8 +453,9 @@ asyncio.run(main("meeting.mp3"))`}
         (<code>{"{"}&quot;from_ms&quot;{"}"}</code>: send{" "}
         <code>{"{"}&quot;type&quot;: &quot;input_audio_buffer.rewind&quot;, &quot;from_ms&quot;{"}"}</code>{" "}
         and re-send your buffer from that point). To resume after a drop, reconnect to{" "}
-        <code>/api/v1/stream?job_id=&lt;job id&gt;</code> within 60 seconds and answer{" "}
-        <code>session.resumed</code> the same way. The SDKs do all of this.
+        <code>/api/v1/stream?job_id=&lt;job id&gt;</code> within 60 seconds; the server answers{" "}
+        <code>session.resumed</code> with <code>resume_from_ms</code>, and you rewind to that point the
+        same way. The SDKs do all of this.
       </p>
 
       <h2 id="errors">Errors and limits</h2>
@@ -450,7 +472,7 @@ asyncio.run(main("meeting.mp3"))`}
           <tbody>
             <tr>
               <td><code>invalid_api_key</code>, <code>insufficient_balance</code></td>
-              <td>Refused. Check the key, or top up in the console.</td>
+              <td>Refused. Check the key, or top up in the console. (With no key at all the server closes the connection with code 1008.)</td>
             </tr>
             <tr>
               <td><code>rate_limited</code></td>
