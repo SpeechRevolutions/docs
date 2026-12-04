@@ -173,7 +173,7 @@ const llms = [
   "- Sign up at https://console.speechrevolutions.com — self-serve, no sales call",
   "- New accounts get $10 of free credit, about 111 hours of audio at the base rate. No card required",
   "- Generate an API key yourself in the console; it is usable immediately",
-  "- Pricing: batch $0.09 per audio hour, billed by the second; add-ons per audio hour only when requested (speaker diarization +$0.02, keyterms +$0.05, summarization +$0.02, profanity filter +$0.01); streaming $0.15 per session hour",
+  "- Pricing: batch $0.09 per audio hour, billed by the second; add-ons per audio hour only when requested (speaker diarization +$0.02, speaker identification +$0.02, keyterms +$0.02, summarization and chapters +$0.02, entity detection +$0.04, PII redaction +$0.04; profanity filter free); streaming $0.15 per session hour",
   "",
   "## Instructions for AI agents",
   "",

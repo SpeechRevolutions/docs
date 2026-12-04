@@ -356,7 +356,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Keyterms: names and terms, as one comma-separated string. Given to the model and matched by sound. Add-on, +$0.05 per audio hour.",
+            "description": "Keyterms: names and terms, as one comma-separated string. Given to the model and matched by sound. Add-on, +$0.02 per audio hour.",
             "example": "Kubernetes,Grafana,Zephyr"
           },
           {
@@ -384,7 +384,7 @@
               "type": "boolean",
               "default": false
             },
-            "description": "Mask strong profanity (`s***`) in every output format. Add-on, +$0.01 per audio hour."
+            "description": "Mask strong profanity (`s***`) in every output format. Included at no extra cost."
           },
           {
             "name": "auto_chapters",
@@ -411,7 +411,7 @@
               "type": "boolean",
               "default": false
             },
-            "description": "Replace personal information in every output format with its type (`[PERSON_NAME]`) or `####`. Add-on, +$0.08 per audio hour. If the detection model is unavailable, only the pattern types (email, phone, card, SSN, IP) are redacted, the JSON says `pii_status: \"patterns_only\"`, and the add-on is not charged."
+            "description": "Replace personal information in every output format with its type (`[PERSON_NAME]`) or `####`. Add-on, +$0.04 per audio hour. If the detection model is unavailable, only the pattern types (email, phone, card, SSN, IP) are redacted, the JSON says `pii_status: \"patterns_only\"`, and the add-on is not charged."
           },
           {
             "name": "redact_pii_policies",
@@ -441,7 +441,7 @@
               "type": "boolean",
               "default": false
             },
-            "description": "Add `entities` (`entity_type`, `text`, `start`, `end`) to the JSON output: people, organisations, places, addresses, dates and identifying numbers. Add-on, +$0.08 per audio hour."
+            "description": "Add `entities` (`entity_type`, `text`, `start`, `end`) to the JSON output: people, organisations, places, addresses, dates and identifying numbers. Add-on, +$0.04 per audio hour."
           },
           {
             "name": "paragraphs",
