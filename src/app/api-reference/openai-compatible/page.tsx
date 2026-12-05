@@ -88,14 +88,20 @@ console.log(result.text);`,
             </tr>
             <tr>
               <td><code>prompt</code></td>
-              <td>Names, brands and acronyms in it are used as <Link href="/guides/features">keyterms</Link>.</td>
+              <td>
+                Names, brands and acronyms in it are used as <Link href="/guides/features">keyterms</Link>, billed
+                as the keyterms add-on (+$0.02/h). A prompt that is only &quot;Transcribe&quot; is ignored and costs
+                nothing extra.
+              </td>
             </tr>
             <tr>
               <td><code>response_format</code></td>
               <td>
                 <code>json</code> (default, <code>{"{"}text{"}"}</code>), <code>text</code>,{" "}
                 <code>srt</code>, <code>vtt</code>, or <code>verbose_json</code>: language, duration,
-                words with times, and segments split at speaker turns and sentence ends.
+                words with times, and segments split at speaker turns and sentence ends.{" "}
+                <code>verbose_json</code> turns on speaker diarization, billed as the speaker labels add-on
+                (+$0.02/h); the other formats are billed at the base rate.
               </td>
             </tr>
             <tr>
