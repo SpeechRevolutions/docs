@@ -171,7 +171,8 @@ Console.WriteLine($"Wrote {path}");`,
         Cues follow standard captioning rules: one speaker per cue, at most two lines of 42
         characters, at most 7 seconds, and a break at pauses longer than a second and at
         sentence ends. With speaker labels on, the first line of each cue starts
-        with the speaker, like <code>SPEAKER_1: </code>; turn <code>speaker_labels</code> off
+        with the speaker, like <code>SPEAKER_1: </code> (lines are wrapped at 42 characters
+        before the speaker prefix is added); turn <code>speaker_labels</code> off
         for captions without it. The full rules are in{" "}
         <Link href="/guides/output-formats#cues">Output formats</Link>.
       </p>

@@ -40,7 +40,7 @@ print(result.text)`,
           {
             label: "JavaScript",
             language: "ts",
-            code: `// npm install openai
+            code: `// npm install openai   (the openai package needs Node 20 or newer)
 import fs from "node:fs";
 import OpenAI, { toFile } from "openai";
 

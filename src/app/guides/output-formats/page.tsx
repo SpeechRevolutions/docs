@@ -229,8 +229,9 @@ await vtt.SaveAsync("meeting");   // -> meeting.vtt`,
       <p>
         A cue runs from its first word&apos;s start to its last word&apos;s end. With speaker
         labels on, the cue&apos;s first line starts with the speaker, for example{" "}
-        <code>SPEAKER_1: </code>. Turn <code>speaker_labels</code> off for captions without
-        speaker names. SRT times are <code>HH:MM:SS,mmm</code>; VTT times are{" "}
+        <code>SPEAKER_1: </code>. Lines are wrapped at 42 characters before the speaker prefix
+        is added, so a first line with a label can be longer than 42. Turn{" "}
+        <code>speaker_labels</code> off for captions without speaker names. SRT times are <code>HH:MM:SS,mmm</code>; VTT times are{" "}
         <code>HH:MM:SS.mmm</code>, after a <code>WEBVTT</code> header.
       </p>
       <CodeBlock

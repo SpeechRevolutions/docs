@@ -42,6 +42,11 @@ within an hour at the latest, and usually immediately.
 - `401` — missing, malformed or revoked key.
 - `402` — the key is valid but the account has no credit. Reads and cancellations still work.
 - `422` — the `X-API-Key` header is absent entirely; the response names the missing field.
+- `429` — over the per-key rate limit for that endpoint; retry with backoff.
+- `403` with an HTML body — refused at the edge before the key was read. It does not mean the
+  key is bad. Causes: more than 2,000 requests in 5 minutes from one IP address (all keys and
+  endpoints together; wait a few minutes and slow down), a missing `User-Agent`, or a
+  `callback_url` / audio URL that is not a public address.
 
 ## Webhooks
 

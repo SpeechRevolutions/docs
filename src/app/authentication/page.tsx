@@ -106,6 +106,18 @@ using var other = new SpeechRevolutionsClient("stt_…");    // or pass it`,
               </td>
               <td>Rate limit exceeded</td>
             </tr>
+            <tr>
+              <td>
+                <code>403</code> with an HTML body
+              </td>
+              <td>
+                Refused at the edge before the key was read. This is not a bad key (that is{" "}
+                <code>401</code>). The usual causes are too many requests from one IP address
+                (more than 2,000 in 5 minutes, across all keys and endpoints; wait a few minutes),
+                a missing <code>User-Agent</code>, or a <code>callback_url</code> or audio URL
+                that is not a public address.
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>

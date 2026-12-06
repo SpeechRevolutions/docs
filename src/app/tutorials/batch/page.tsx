@@ -629,7 +629,11 @@ var jobId = await client.SubmitAsync(path, new TranscribeOptions
         <code>list_jobs(limit=, before=)</code> returns your recent jobs,
         newest first, with cursor pagination. Use it for a dashboard or to
         rebuild state if you lose your local <code>jobs.json</code>. Page
-        through with the returned <code>next_before</code> cursor.
+        through with the returned <code>next_before</code> cursor. Pause between pages, as
+        the loop below does: an account with a long history has thousands of pages, and a
+        tight loop can reach the per-IP request limit (2,000 requests in 5 minutes), after
+        which every request from that address is refused with an HTML <code>403</code> for a
+        few minutes.
       </p>
       <CodeTabs
         tabs={[
@@ -637,7 +641,9 @@ var jobId = await client.SubmitAsync(path, new TranscribeOptions
             label: "Python",
             language: "python",
             filename: "list_jobs.py",
-            code: `from speechrevolutions import SpeechRevolutions
+            code: `import time
+
+from speechrevolutions import SpeechRevolutions
 
 client = SpeechRevolutions()
 before = None
@@ -647,7 +653,8 @@ while True:
         print(job["job_id"], job["created_at"])
     before = page["next_before"]
     if not before:
-        break`,
+        break
+    time.sleep(0.5)  # one page every half second: stay far below the per-IP request limit`,
           },
         
           {
@@ -664,6 +671,7 @@ for (;;) {
   }
   before = page.nextBefore;
   if (!before) break;
+  await new Promise((r) => setTimeout(r, 500)); // one page every half second: stay far below the per-IP request limit
 }`,
           },
           {
@@ -676,6 +684,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"time"
 
 	stt "github.com/speechrevolutions/speechrevolutions-go"
 )
@@ -700,6 +709,7 @@ func main() {
 		if before == "" {
 			break
 		}
+		time.Sleep(500 * time.Millisecond) // one page every half second: stay far below the per-IP request limit
 	}
 }`,
           },
@@ -720,6 +730,7 @@ while (true)
 
     before = page.NextBefore;
     if (string.IsNullOrEmpty(before)) break;
+    await Task.Delay(500); // one page every half second: stay far below the per-IP request limit
 }`,
           },
         ]}

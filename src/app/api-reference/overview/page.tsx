@@ -78,6 +78,13 @@ export default function ApiOverviewPage() {
         automatically. If you call the API directly, retry with exponential
         backoff.
       </p>
+      <p>
+        Separately, the edge allows 2,000 requests per 5 minutes from one IP address, across
+        all keys and endpoints. Going over that is answered with <code>403</code> and an HTML
+        body, not <code>429</code>, for every request from that address until the rate drops
+        (a few minutes). It does not mean the key is wrong. Pause between pages when you walk
+        a long jobs list, and remember that machines behind one NAT address share the allowance.
+      </p>
       <div className="table-scroll">
         <table>
           <thead>
@@ -195,6 +202,19 @@ export default function ApiOverviewPage() {
               </td>
               <td>Over the rate limit for that endpoint.</td>
               <td>Back off and retry. The SDKs do this for you.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>403</code> (HTML body)
+              </td>
+              <td>
+                Refused at the edge: too many requests from your IP address, no{" "}
+                <code>User-Agent</code>, or a non-public <code>callback_url</code> or audio URL.
+              </td>
+              <td>
+                Not a key problem (a bad key is <code>401</code>). Slow down and retry after a
+                few minutes, or fix the URL.
+              </td>
             </tr>
             <tr>
               <td>

@@ -166,12 +166,16 @@ foreach (var u in result.Utterances)
       <p>Output:</p>
       <CodeBlock
         language="text"
-        code={`Why, my dear? I thought you would be glad you never go out and this is such a fine opportunity. I had great trouble to get it. Every one wants to go. It is very select and they are not giving many invitations to clerks. The whole official world will be there. She looked at him with an irritated glance and said impatiently, And what do you wish me to put on my back? He had not thought of that, he stammered. Why the gown you go to the theater in? It looks very well to me. He stopped distracted, seeing that his wife was weeping, Two great tears ran slowly from the corners of her eyes toward the corners of her mouth.
-SPEAKER_1: Why, my dear? I thought you would be glad you never go out and this is such a fine opportunity. I had great trouble to get it. Every one wants to go. It is very select and they are not giving many invitations to clerks. The whole official world will be there.
-SPEAKER_2: She looked at him with an irritated glance and said impatiently, And what do you wish me to put on my back? He had not thought of that, he stammered.
-SPEAKER_1: Why the gown you go to the theater in? It looks very well to me.
-SPEAKER_2: He stopped distracted, seeing that his wife was weeping, Two great tears ran slowly from the corners of her eyes toward the corners of her mouth.`}
+        code={`"Why, my dear, I thought you would be glad. You never go out, and this is such a fine opportunity. I had great trouble to get it. Every one wants to go. It is very select, and they are not giving many invitations to clerks. The whole official world will be there." She looked at him with an irritated glance, and said impatiently,"And what do you wish me to put on my back? He had not thought of that. He stammered. Why, the gown you go to the theater in, it looks very well to me. He stopped, distracted, seeing that his wife was weeping. Two great tears ran slowly from the corners of her eyes toward the corners of her mouth.
+SPEAKER_1: "Why, my dear, I thought you would be glad. You never go out, and this is such a fine opportunity. I had great trouble to get it. Every one wants to go. It is very select, and they are not giving many invitations to clerks. The whole official world will be there."
+SPEAKER_2: She looked at him with an irritated glance, and said impatiently,"And what do you wish me to put on my back? He had not thought of that. He stammered.
+SPEAKER_1: Why, the gown you go to the theater in, it looks very well to me.
+SPEAKER_2: He stopped, distracted, seeing that his wife was weeping. Two great tears ran slowly from the corners of her eyes toward the corners of her mouth.`}
       />
+      <p className="text-sm text-zinc-500">
+        Punctuation and speaker labels can vary slightly between runs, so your output may not
+        match this character for character.
+      </p>
 
       <h2>2b. Use cURL from a terminal</h2>
       <p>
