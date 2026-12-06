@@ -190,8 +190,7 @@ export default function MigrateElevenLabsPage() {
         <code>speaker_id</code> per word. Speech Revolutions uses the same <code>diarize</code>{" "}
         flag (an alias for <code>speaker_labels</code>, an add-on at +$0.02 per audio hour) and also groups
         words into <code>result.utterances</code>, so you don&apos;t need to rebuild turns
-        from per-word IDs. Zephyr ranks #1 on diarization error rate (DER) on every
-        benchmark subset. See the{" "}
+        from per-word IDs. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for the next best, AssemblyAI STT-3.7 (61 meeting recordings, 0.25 s collar; our production API on 2026-12-05). ElevenLabs Scribe v3 was at 24.6% and Scribe v2 at 27.9%. See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>
@@ -199,8 +198,8 @@ export default function MigrateElevenLabsPage() {
       <h2>Timestamps</h2>
       <p>
         Both return per-word start and end times in seconds by default. On the{" "}
-        <Link href="/benchmarks">word-alignment benchmark</Link>, Zephyr&apos;s mean
-        word-start error is 40 ms, against 58 ms for ElevenLabs.
+        <Link href="/benchmarks">word-alignment benchmark</Link>, Zephyr&apos;s median
+        word-start error is 40 ms, against 58 ms for ElevenLabs Scribe v3 and 60 ms for Scribe v2.
       </p>
 
       <h2>Language selection</h2>

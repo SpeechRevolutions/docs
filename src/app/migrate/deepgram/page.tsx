@@ -221,8 +221,7 @@ print(dg["results"]["channels"][0]["alternatives"][0]["transcript"])`}
         an integer speaker. Speech Revolutions accepts the same <code>diarize</code> flag (an
         alias for <code>speaker_labels</code>) and also groups words into{" "}
         <code>result.utterances</code>, so you don&apos;t need to rebuild speaker turns
-        from per-word labels. Zephyr ranks #1 on diarization error rate on every
-        benchmark subset. See the{" "}
+        from per-word labels. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for the next best, AssemblyAI STT-3.7 (61 meeting recordings, 0.25 s collar; our production API on 2026-12-05). Deepgram Nova-3 was at 29.7%. See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>

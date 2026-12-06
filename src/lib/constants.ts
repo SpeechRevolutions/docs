@@ -34,14 +34,10 @@ export const STREAMING_ADD_ONS = [
 ] as const;
 
 /**
- * Request limits, mirroring the server. Keep in step with
+  * Request limits, mirroring the server. Keep in step with
  * user_cluster/configs/constants.py:
  *   TRANSCRIBE_MAX_UPLOAD_BYTES = 200 MB  (cURL / transcribe path)
- *   MAX_UPLOAD_BYTES            = 5 GB    (SDK upload path)
- *
- * NOTE 2026-09-24: the advertised SDK maximum was raised to 10 GB by decision, and the
- * server still rejects anything over MAX_UPLOAD_BYTES (5 GB). Raise that constant before
- * this number is true, or a 6 GB file is refused by the very API these pages document.
+ *   MAX_UPLOAD_BYTES            = 10 GB   (SDK upload path)
  */
 export const LIMITS = {
   apiUploadMax: "200 MB",

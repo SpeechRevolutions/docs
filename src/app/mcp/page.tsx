@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = docMeta({
   title: "MCP server",
   description:
-    "Let Claude, ChatGPT, or any MCP client transcribe audio with speaker labels, using your Speech Revolutions API key.",
+    "Let Claude, ChatGPT, or any MCP client transcribe audio, with speaker labels on request, using your Speech Revolutions API key.",
 });
 
 export default function McpPage() {
@@ -48,7 +48,7 @@ export default function McpPage() {
       <p>
         Restart the client. If you don&apos;t have an API key, create one in{" "}
         <a href={SITE.consoleUrl}>the console</a>. New accounts start with $10 of credit,
-        about 55 hours of audio.
+        about 111 hours of audio at the base rate.
       </p>
 
       <Callout tone="info">
@@ -109,8 +109,7 @@ export default function McpPage() {
 
       <h2>Output</h2>
       <p>
-        Transcripts are returned as readable text with speaker labels and timestamps, not as
-        raw JSON:
+        Transcripts are returned as readable text with timestamps, not as raw JSON. Speaker labels are included when the call asks for them (<code>speaker_labels</code>, off by default, +$0.02 per audio hour):
       </p>
 
       <CodeBlock

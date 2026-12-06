@@ -599,7 +599,9 @@ for job in page["jobs"]:
       <p>
         Configure retries, backoff, and an outbound proxy on the client. The
         SDK retries <code>429</code>, <code>5xx</code>, and network errors
-        automatically and honors the <code>Retry-After</code> header.
+        automatically and honors the <code>Retry-After</code> header. A request that creates a job is resent only when it never reached the server (a{" "}
+        <code>429</code> or a failed connection), so a retry cannot bill a second
+        transcription.
       </p>
       <CodeBlock
         language="python"

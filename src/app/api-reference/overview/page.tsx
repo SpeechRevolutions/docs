@@ -148,7 +148,7 @@ export default function ApiOverviewPage() {
               <td>
                 <code>401</code>
               </td>
-              <td>Missing, malformed or revoked API key.</td>
+              <td>Unknown, malformed or revoked API key. (A request with no <code>X-API-Key</code> header at all gets <code>422</code>.)</td>
               <td>
                 Check the <code>X-API-Key</code> header. A request with no{" "}
                 <code>User-Agent</code> header is also rejected.

@@ -24,9 +24,10 @@ export default function DiarizationGuidePage() {
 
       <Callout title="Benchmark results" tone="tip">
         <p>
-          On the public benchmark suite, Zephyr ranks{" "}
-          <strong>#1 on diarization error rate (DER)</strong> across every
-          subset. Some providers don&apos;t support diarization at all,
+          In our public benchmark suite, Zephyr has the{" "}
+          <strong>lowest pooled diarization error rate (DER)</strong> of the six models
+          tested: 17.1% against 22.7% for AssemblyAI STT-3.7, on 61 meeting recordings at a
+          0.25 s collar (our production API on 2026-12-05). Some providers don&apos;t support diarization at all,
           including OpenAI&apos;s <code>gpt-4o-transcribe</code> (as of July
           2026). See the{" "}
           <Link href="/benchmarks">benchmarks page</Link> for the full

@@ -4,7 +4,7 @@
     {
       "identifier": "urn:air:speechrevolutions.com:api:speech-to-text",
       "displayName": "Speech Revolutions Speech-to-Text API",
-      "description": "Batch speech-to-text: submit recorded audio, receive a transcript with speaker labels and word-level timestamps in JSON, TXT, SRT, VTT, DOCX or PDF. Automatic language detection across 99+ languages. $0.003 per audio minute with every feature included.",
+      "description": "Batch speech-to-text: submit recorded audio, receive a transcript with word-level timestamps, and speaker labels on request, in JSON, TXT, SRT, VTT, DOCX or PDF. Automatic language detection across 99+ languages. $0.09 per audio hour, billed by the second; speaker diarization and other add-ons are charged per hour only when requested. Real-time streaming over WebSocket is $0.15 per session hour.",
       "type": "application/openapi+json",
       "url": "https://docs.speechrevolutions.com/openapi.json",
       "representativeQueries": [

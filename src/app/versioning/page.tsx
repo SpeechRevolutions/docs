@@ -20,8 +20,11 @@ export default function VersioningPage() {
 
       <h2>How the API is versioned</h2>
       <p>
-        The version is in the path: every endpoint lives under <code>/api/v1/</code>. A new
-        major version would appear at <code>/api/v2/</code> alongside it, not in place of it.
+        The version is in the path: every native endpoint lives under <code>/api/v1/</code>. A new
+        major version would appear at <code>/api/v2/</code> alongside it, not in place of it. The
+        compatibility endpoints keep the paths of the APIs they mirror:{" "}
+        <code>/v1/audio/transcriptions</code> (OpenAI), <code>/v1/listen</code> (Deepgram) and{" "}
+        <code>/v1/vapi</code>.
       </p>
 
       <h2>What is not a breaking change</h2>

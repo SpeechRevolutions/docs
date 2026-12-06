@@ -22,9 +22,8 @@ export default function MigrateOpenAIWhisperPage() {
         <code>POST</code> to <code>/v1/audio/transcriptions</code>. It has a{" "}
         <strong>25 MB file limit</strong>, and the current <code>gpt-4o-transcribe</code>{" "}
         model returns <strong>no word-level timestamps</strong> and{" "}
-        <strong>no speaker diarization</strong>. Speech Revolutions returns the transcript,
-        word timestamps, and speaker turns from a single call, for files up to 10 GB
-        through the SDK.
+        <strong>no speaker diarization</strong>. Speech Revolutions returns the transcript and word timestamps from a single call, and
+        speaker turns when you ask for them, for files up to 10 GB through the SDK.
       </p>
 
       <Callout title="Timestamps and speakers in one call" tone="tip">
@@ -34,15 +33,31 @@ export default function MigrateOpenAIWhisperPage() {
           <code>timestamp_granularities</code>), and speaker labels require a
           separate <code>gpt-4o-transcribe-diarize</code> model —{" "}
           <code>gpt-4o-transcribe</code> returns text only. Speech Revolutions returns{" "}
-          <code>result.text</code>, <code>result.words</code> (with times), and{" "}
-          <code>result.utterances</code> (speakers) in every response.
+          <code>result.text</code> and <code>result.words</code> (with times) in every
+          response, and speaker turns in <code>result.utterances</code> when you set{" "}
+          <code>speaker_labels=true</code> (an add-on, +$0.02 per audio hour).
+        </p>
+      </Callout>
+
+      <Callout title="The shortest path: keep your OpenAI client" tone="info">
+        <p>
+          Speech Revolutions also serves{" "}
+          <Link href="/api-reference/openai-compatible">
+            an OpenAI-compatible <code>POST /v1/audio/transcriptions</code>
+          </Link>
+          . Set your OpenAI client&apos;s base URL to{" "}
+          <code>https://api.speechrevolutions.com/v1</code> and use your Speech Revolutions API
+          key as the Bearer token; nothing else changes, and files up to 200 MB are accepted.
+          The rest of this guide covers moving to the native SDK, which adds files up to 10 GB,
+          progress and every option.
         </p>
       </Callout>
 
       <h2>Authentication</h2>
       <p>
-        OpenAI uses <code>Authorization: Bearer &lt;key&gt;</code>. Speech Revolutions uses{" "}
-        <code>X-API-Key</code>. The SDK reads the key from the environment.
+        OpenAI uses <code>Authorization: Bearer &lt;key&gt;</code>. The native Speech
+        Revolutions API uses <code>X-API-Key</code>; the SDK reads the key from the
+        environment. (The OpenAI-compatible endpoint keeps <code>Bearer</code>.)
       </p>
       <div className="table-scroll">
         <table>
@@ -177,8 +192,7 @@ export default function MigrateOpenAIWhisperPage() {
         <code>gpt-4o-transcribe</code> does not diarize; OpenAI offers the separate{" "}
         <code>gpt-4o-transcribe-diarize</code> model (as of July 2026). Speech Revolutions
         diarizes in the same call: set <code>speaker_labels=true</code> (an add-on, +$0.02 per audio hour) and read{" "}
-        <code>result.utterances</code>. Zephyr ranks #1 on diarization error rate on every
-        benchmark subset. See the{" "}
+        <code>result.utterances</code>. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for the next best, AssemblyAI STT-3.7 (61 meeting recordings, 0.25 s collar; our production API on 2026-12-05). See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>
@@ -392,13 +406,15 @@ foreach (var u in result.Utterances)     // speaker turns
       <h2>Common pitfalls</h2>
       <ul>
         <li>
-          <strong>Auth prefix.</strong> Drop <code>Bearer</code>; Speech Revolutions uses the{" "}
-          <code>X-API-Key</code> header.
+          <strong>Auth prefix.</strong> On the native API, drop <code>Bearer</code> and use the{" "}
+          <code>X-API-Key</code> header. Only the OpenAI-compatible endpoint takes{" "}
+          <code>Bearer</code>.
         </li>
         <li>
           <strong>Expecting text only.</strong> Speech Revolutions returns{" "}
-          <code>words</code> and <code>utterances</code> by default. You don&apos;t need a
-          second model for timestamps or speakers.
+          <code>words</code> with times by default, and speaker turns when you set{" "}
+          <code>speaker_labels=true</code>. You don&apos;t need a second model for timestamps
+          or speakers.
         </li>
         <li>
           <strong>Leftover 25 MB workarounds.</strong> Remove chunking or compression steps

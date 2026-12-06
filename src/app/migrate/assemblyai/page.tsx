@@ -199,8 +199,7 @@ export default function MigrateAssemblyAIPage() {
         AssemblyAI enables diarization with <code>speaker_labels: true</code>.
         Speech Revolutions uses the same <code>speaker_labels</code> flag (an add-on, +$0.02 per audio hour) and
         returns <code>utterances</code> in the same way, so speaker-turn code ports with
-        few changes. Zephyr ranks #1 on diarization error rate on every benchmark subset:
-        9.7% on AMI, against 25.3% for AssemblyAI. See the{" "}
+        few changes. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for AssemblyAI STT-3.7, and 10.6% against 25.0% on AMI single distant microphone (0.25 s collar; our production API on 2026-12-05, AssemblyAI on 2026-11-29). On AMI headset the two are level, at 21.0% and 20.6%. See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>

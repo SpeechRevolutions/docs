@@ -50,7 +50,6 @@ const client = new OpenAI({
 });
 const result = await client.audio.transcriptions.create({
   model: "whisper-1",
-  // Pass the file in memory: a stream is sent without a Content-Length, which this endpoint needs.
   file: await toFile(fs.readFileSync("meeting.mp3"), "meeting.mp3"),
 });
 console.log(result.text);`,

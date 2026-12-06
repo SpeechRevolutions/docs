@@ -24,7 +24,7 @@ export default function MigrateSelfHostedWhisperPage() {
         VRAM for <code>large-v3</code>, warming models, batching, autoscaling, and running
         a separate diarization stack. Speech Revolutions runs Zephyr, its speech-to-text
         engine, as a hosted API and returns word timestamps and diarization in one
-        response, with a diarization error rate that ranks #1 on every benchmark subset.
+        response, with the lowest pooled diarization error rate of the six hosted models in our benchmark suite.
       </p>
 
       <Callout title="What you no longer run" tone="tip">
@@ -171,8 +171,7 @@ export default function MigrateSelfHostedWhisperPage() {
         <code>pyannote.audio</code>) and align its speaker turns to the Whisper words
         yourself. Speech Revolutions diarizes in the same call: set{" "}
         <code>speaker_labels=true</code> (an add-on, +$0.02 per audio hour) and read{" "}
-        <code>result.utterances</code>. Zephyr ranks #1 on diarization error rate on every
-        benchmark subset. See the{" "}
+        <code>result.utterances</code>. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for the next best, AssemblyAI STT-3.7 (61 meeting recordings, 0.25 s collar; our production API on 2026-12-05). See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>
@@ -468,7 +467,7 @@ ffmpeg -i meeting.mp3 -ar 16000 -ac 1 -c:a pcm_s16le meeting.wav
           See the <Link href="/migrate/playbook">migration playbook</Link> for cutover,
           the <Link href="/sdks/python">Python SDK</Link> for concurrency and async, and
           the <Link href="/benchmarks">benchmarks</Link> for accuracy and diarization
-          compared with self-hosted Whisper.
+          against other hosted APIs.
         </p>
       </Callout>
     </>

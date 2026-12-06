@@ -13,7 +13,8 @@ X-API-Key: stt_<64 hex characters>
 ```
 
 - Send it on every request, including the streaming endpoints.
-- `Authorization: Bearer` is **not** accepted. The header is `X-API-Key`.
+- The native `/api/v1/*` routes take `X-API-Key` only; `Authorization: Bearer` is **not** accepted there.
+- The compatibility routes also take their own client's header: `Authorization: Bearer` on the OpenAI-compatible `/v1/audio/transcriptions`, and `Authorization: Token` or `Bearer` on the Deepgram-compatible `/v1/listen`.
 - A request with no `User-Agent` is rejected at the edge before it reaches the API, so set one.
 
 ## Getting a key
@@ -45,5 +46,5 @@ within an hour at the latest, and usually immediately.
 ## Webhooks
 
 Deliveries to your `callback_url` are signed with HMAC-SHA256 over the raw body, in the
-`X-SR-Signature` header, alongside `X-SR-Event` and `X-SR-Delivery`. The signing secret is
-issued by Speech Revolutions and is not self-serve yet — ask us for it.
+`X-SR-Signature` header, alongside `X-SR-Event` and `X-SR-Delivery`. The signing secret
+belongs to your organization: copy it from the console under API Keys → Webhook signing secret.

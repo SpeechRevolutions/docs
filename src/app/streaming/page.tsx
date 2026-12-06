@@ -22,6 +22,11 @@ export default function StreamingPage() {
         ends. For recorded files, use <Link href="/getting-started">batch transcription</Link>{" "}
         instead: it is faster, cheaper and more accurate on a whole file.
       </p>
+      <p>
+        Streaming is served by <strong>Zephyr Realtime</strong>, our real-time model. It
+        transcribes 13 languages: English, French, Spanish, German, Russian, Chinese, Japanese,
+        Italian, Portuguese, Dutch, Arabic, Hindi and Korean. Batch transcription covers 99.
+      </p>
 
       <Callout title="Pricing" tone="tip">
         <p>
@@ -447,7 +452,7 @@ async def main(path):
 asyncio.run(main("meeting.mp3"))`}
       />
       <p>
-        A raw client should also handle <code>audio.committed</code>{" "}
+        A raw client must also handle <code>audio.committed</code>{" "}
         (<code>{"{"}&quot;through_ms&quot;{"}"}</code>: audio before this point is covered, drop
         it from your buffer) and <code>resend</code>{" "}
         (<code>{"{"}&quot;from_ms&quot;{"}"}</code>: send{" "}
@@ -455,7 +460,8 @@ asyncio.run(main("meeting.mp3"))`}
         and re-send your buffer from that point). To resume after a drop, reconnect to{" "}
         <code>/api/v1/stream?job_id=&lt;job id&gt;</code> within 60 seconds; the server answers{" "}
         <code>session.resumed</code> with <code>resume_from_ms</code>, and you rewind to that point the
-        same way. The SDKs do all of this.
+        same way. A client that is asked to resend and never rewinds is ended with the error{" "}
+        <code>audio_not_resent</code>. The SDKs do all of this.
       </p>
 
       <h2 id="errors">Errors and limits</h2>
@@ -472,7 +478,7 @@ asyncio.run(main("meeting.mp3"))`}
           <tbody>
             <tr>
               <td><code>invalid_api_key</code>, <code>insufficient_balance</code></td>
-              <td>Refused. Check the key, or top up in the console. (With no key at all the server closes the connection with code 1008.)</td>
+              <td>Refused. Check the key, or top up in the console. After a key error the server closes the connection with code 1008.</td>
             </tr>
             <tr>
               <td><code>rate_limited</code></td>
@@ -497,6 +503,35 @@ asyncio.run(main("meeting.mp3"))`}
             <tr>
               <td><code>session_expired</code></td>
               <td>A resume came after the 60-second window. Start a new session.</td>
+            </tr>
+            <tr>
+              <td><code>pipeline_blocked</code>, <code>auth_unavailable</code></td>
+              <td>Streaming is not accepting sessions, or the key could not be checked, just now. Retry with backoff.</td>
+            </tr>
+            <tr>
+              <td><code>server_restarting</code></td>
+              <td>
+                This server is being replaced. Reconnect, with <code>?job_id=</code> if you have a
+                session; a <code>session.migrating</code> event with the same code may come first.
+              </td>
+            </tr>
+            <tr>
+              <td><code>audio_not_resent</code></td>
+              <td>
+                The server asked for audio again (<code>resend</code> or{" "}
+                <code>session.resumed</code>) and the client never rewound. Finals up to that
+                point follow in <code>transcription.done</code> with{" "}
+                <code>incomplete: true</code>. Implement the rewind (the SDKs do), then start a
+                new session.
+              </td>
+            </tr>
+            <tr>
+              <td><code>bad_audio_format</code>, <code>frame_too_large</code></td>
+              <td>The audio is not PCM16 mono 16 kHz, or one message is over 256 KB. Fix the client.</td>
+            </tr>
+            <tr>
+              <td><code>internal_error</code></td>
+              <td>The session could not be resumed and has ended. Start a new session.</td>
             </tr>
           </tbody>
         </table>

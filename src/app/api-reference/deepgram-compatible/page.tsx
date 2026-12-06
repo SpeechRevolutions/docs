@@ -47,7 +47,7 @@ export default function DeepgramCompatiblePage() {
             </tr>
             <tr>
               <td><code>channels</code></td>
-              <td>1–8 (mixed to mono)</td>
+              <td>1–8 (two channels are mixed to mono; with more, only the first is transcribed)</td>
             </tr>
             <tr>
               <td><code>language</code></td>

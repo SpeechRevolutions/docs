@@ -90,7 +90,15 @@ using var other = new SpeechRevolutionsClient("stt_…");    // or pass it`,
               <td>
                 <code>401</code>
               </td>
-              <td>Missing or invalid API key</td>
+              <td>Invalid or revoked API key</td>
+            </tr>
+            <tr>
+              <td>
+                <code>422</code>
+              </td>
+              <td>
+                The <code>X-API-Key</code> header is missing entirely
+              </td>
             </tr>
             <tr>
               <td>

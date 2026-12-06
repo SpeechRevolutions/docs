@@ -184,7 +184,7 @@ data: {"completed": 7, "total": 7, "step": "aggregation"}`}
               <td>
                 <code>401</code>
               </td>
-              <td>Missing or invalid API key</td>
+              <td>Invalid or revoked API key</td>
             </tr>
             <tr>
               <td>
@@ -197,7 +197,8 @@ data: {"completed": 7, "total": 7, "step": "aggregation"}`}
                 <code>422</code>
               </td>
               <td>
-                Invalid query parameter, e.g. an unsupported <code>language</code> code
+                Invalid query parameter, e.g. an unsupported <code>language</code> code, or no{" "}
+                <code>X-API-Key</code> header at all
               </td>
             </tr>
             <tr>

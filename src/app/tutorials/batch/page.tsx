@@ -289,7 +289,9 @@ Console.WriteLine($"submitted {jobIds.Count}/{paths.Count} files; saved jobs.jso
       <p>
         Read the job IDs back and poll each job until it completes, then fetch
         the transcript. Reuse the semaphore to bound the number of concurrent
-        requests. <code>get_job_status</code> returns a status to check for{" "}
+        requests: status reads are limited to 120 a minute per API key, so keep the number of
+        jobs polled at once times the polls per minute under that (for larger batches, use
+        webhooks). <code>get_job_status</code> returns a status to check for{" "}
         <code>completed</code> / <code>failed</code>; <code>get_transcript</code>{" "}
         downloads and parses the result.
       </p>
@@ -306,7 +308,7 @@ from pathlib import Path
 from speechrevolutions import AsyncSpeechRevolutions
 from speechrevolutions.exceptions import JobFailedError
 
-CONCURRENCY = 16
+CONCURRENCY = 8  # 8 jobs polled every 5 s is 96 status reads a minute; the limit is 120
 POLL_INTERVAL = 5.0  # seconds between status checks
 
 
@@ -352,7 +354,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { SpeechRevolutions, JobFailedError } from "speechrevolutions";
 
-const CONCURRENCY = 16;
+const CONCURRENCY = 8; // 8 jobs polled every 5 s is 96 status reads a minute; the limit is 120
 const POLL_INTERVAL_MS = 5000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -422,7 +424,7 @@ import (
 )
 
 const (
-	collectConcurrency = 16
+	collectConcurrency = 8 // 8 jobs polled every 5 s is 96 status reads a minute; the limit is 120
 	pollInterval       = 5 * time.Second // between status checks
 )
 
@@ -500,7 +502,7 @@ func main() {
             code: `using System.Text.Json;
 using SpeechRevolutions;
 
-const int Concurrency = 16;
+const int Concurrency = 8; // 8 jobs polled every 5 s is 96 status reads a minute; the limit is 120
 var pollInterval = TimeSpan.FromSeconds(5); // between status checks
 
 using var client = new SpeechRevolutionsClient();

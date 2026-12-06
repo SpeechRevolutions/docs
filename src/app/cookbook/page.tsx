@@ -1010,7 +1010,7 @@ Console.WriteLine(result.Text);`,
         ]}
       />
       <p>
-        For per-language accuracy, see the{" "}
+        For language-switching accuracy, see the{" "}
         <Link href="/benchmarks">benchmarks page</Link>.
       </p>
 

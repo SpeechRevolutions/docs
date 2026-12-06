@@ -96,9 +96,9 @@ curl -N -X POST \\
               </td>
               <td>bool</td>
               <td>
-                <code>true</code>
+                <code>false</code>
               </td>
-              <td>Speaker diarization</td>
+              <td>Speaker diarization. Add-on, +$0.02/hr</td>
             </tr>
             <tr>
               <td>
@@ -128,7 +128,7 @@ curl -N -X POST \\
               </td>
               <td>string</td>
               <td>—</td>
-              <td>Comma-separated terms (optional)</td>
+              <td>Comma-separated terms (optional). Add-on, +$0.02/hr</td>
             </tr>
             <tr>
               <td>

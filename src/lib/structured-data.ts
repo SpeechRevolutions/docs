@@ -69,6 +69,7 @@ export function docsJsonLd() {
         provider: { "@id": ORG_ID },
         featureList: [
           "Batch speech-to-text transcription",
+          "Real-time streaming transcription over WebSocket",
           "Speaker diarization",
           "Word-level timestamps",
           "Automatic language detection across 99+ languages",

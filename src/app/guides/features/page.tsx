@@ -58,7 +58,9 @@ export default function FeaturesPage() {
               </td>
               <td>—</td>
               <td>
-                Deepgram-compatible alias for <code>speaker_labels</code>
+                SDK-only alias for <code>speaker_labels</code>, for code ported from Deepgram. It is
+                not a REST parameter: on <code>/api/v1/transcribe</code>, send{" "}
+                <code>speaker_labels</code>
               </td>
             </tr>
             <tr>

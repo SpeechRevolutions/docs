@@ -163,9 +163,10 @@ await client.SubmitAsync("meeting.mp3",
         </table>
       </div>
       <p>
-        Respond with any <code>2xx</code> to acknowledge. A <code>5xx</code>, a timeout (10
-        seconds per attempt), or a connection error is retried with backoff, up to 4 attempts in
-        total. A <code>4xx</code> is final and not retried.
+        Respond with any <code>2xx</code> to acknowledge. A <code>5xx</code>, a <code>429</code>, a timeout (10
+        seconds per attempt), or a connection error is retried on a schedule that runs from 30
+        seconds to 4 hours after the previous attempt, up to 8 attempts in total. Any other{" "}
+        <code>4xx</code> is final and not retried.
       </p>
 
       <h2>Verify the signature</h2>

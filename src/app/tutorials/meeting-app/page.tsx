@@ -45,8 +45,9 @@ export default function MeetingAppTutorialPage() {
         <li>
           <code>utterance.speaker</code>: the speaker label, a string ID that is
           stable within the job (for example <code>&quot;SPEAKER_1&quot;</code>,{" "}
-          <code>&quot;SPEAKER_2&quot;</code>). The API does not identify people;
-          map labels to display names yourself.
+          <code>&quot;SPEAKER_2&quot;</code>). Map labels to display names
+          yourself, or pass <code>known_speakers</code> (an add-on, +$0.02 per audio hour) to
+          have each speaker matched to a name or role you supply.
         </li>
         <li>
           <code>utterance.text</code>: what the speaker said in this turn

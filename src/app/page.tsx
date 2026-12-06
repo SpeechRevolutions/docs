@@ -16,7 +16,7 @@ export const metadata: Metadata = docMeta({
    * nor what it does.
    */
   title: {
-    absolute: "Speech Revolutions Docs — batch speech-to-text API reference and SDKs",
+    absolute: "Speech Revolutions Docs — speech-to-text API reference and SDKs, batch and real-time",
   },
   description:
     "Production speech-to-text for developers. Transcribe audio with speaker labels, word timestamps, and multiple output formats, via SDK or one terminal command.",
@@ -182,9 +182,10 @@ Console.WriteLine(result.Text);`,
       <h2>What you get</h2>
       <ul>
         <li>
-          <strong>Zephyr</strong>, our speech-to-text engine — ranked{" "}
-          <Link href="/benchmarks">#1 on diarization error rate</Link> across every
-          subset of our public benchmark suite
+          <strong>Zephyr</strong>, our speech-to-text engine, with the{" "}
+          <Link href="/benchmarks">lowest pooled diarization error rate</Link> of the six models
+          in our benchmark suite (17.1% against 22.7% for the next best; production,
+          2026-12-05)
         </li>
         <li>Speaker diarization and word-level timestamps</li>
         <li>
@@ -192,6 +193,9 @@ Console.WriteLine(result.Text);`,
           <code>vtt</code>, <code>docx</code>, <code>pdf</code>
         </li>
         <li>Custom vocabulary / keyterm prompting</li>
+        <li>
+          <Link href="/streaming">Real-time streaming</Link> over WebSocket, with Zephyr Realtime
+        </li>
         <li>
           <strong>Live progress</strong> — real-time upload and transcription
           percentage via SDK console bars or callbacks (AssemblyAI and Deepgram
