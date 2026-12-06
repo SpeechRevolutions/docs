@@ -41,17 +41,17 @@ const DER: [string, number, number, number, number, number][] = [
 ];
 
 /**
- * VoxConverse dev, 20 recordings: DER at the strict 0 s collar and at 0.25 s, percent, then a
- * note. The same rows as landing/src/content/diarization.ts (VOXCONVERSE_DER).
+ * VoxConverse dev, 20 recordings, all 20 scored for every model: DER at the strict 0 s collar
+ * and at 0.25 s, percent. The same rows as landing/src/content/diarization.ts (VOXCONVERSE_DER).
  */
-const VOXCONVERSE_DATES = { ours: "2026-12-06", others: "2026-11-15" } as const;
-const VOXCONVERSE: [string, number, number, string][] = [
-  ["Speech Revolutions Zephyr", 3.6, 2.0, ""],
-  ["AssemblyAI", 9.1, 6.7, "API default model on the day"],
-  ["Deepgram Nova-3", 9.4, 7.1, "19 of the 20 files"],
-  ["ElevenLabs Scribe v2", 10.7, 8.2, ""],
-  ["ElevenLabs Scribe v3", 11.0, 8.5, ""],
-  ["Gladia Solaria-1", 11.1, 8.6, ""],
+const VOXCONVERSE_DATES = { ours: "2026-12-06", others: "2026-12-06" } as const;
+const VOXCONVERSE: [string, number, number][] = [
+  ["Speech Revolutions Zephyr", 3.6, 2.0],
+  ["AssemblyAI STT-3.7", 9.0, 6.6],
+  ["Gladia Solaria-3", 10.3, 7.9],
+  ["Deepgram Nova-3", 10.5, 8.1],
+  ["ElevenLabs Scribe v2", 10.6, 8.1],
+  ["ElevenLabs Scribe v3", 11.0, 8.5],
 ];
 
 /** English WER, 344 files: overall, 95% interval, LibriSpeech clean / other, Earnings21, SPGISpeech. */
@@ -186,14 +186,6 @@ export default function BenchmarksPage() {
           </thead>
           <tbody>
             <tr>
-              <td>Diarization error rate, pooled (61 recordings)</td>
-              <td>
-                <strong>17.1%</strong>
-              </td>
-              <td>22.7% (AssemblyAI STT-3.7)</td>
-              <td>Lowest pooled DER</td>
-            </tr>
-            <tr>
               <td>Diarization error rate, AMI-SDM</td>
               <td>
                 <strong>10.6%</strong>
@@ -202,12 +194,20 @@ export default function BenchmarksPage() {
               <td>Lowest</td>
             </tr>
             <tr>
-              <td>Diarization error rate, NOTSOFAR-1</td>
+              <td>Diarization error rate, VoxConverse (20 recordings)</td>
               <td>
-                <strong>12.1%</strong>
+                <strong>2.0%</strong>
               </td>
-              <td>19.5% (AssemblyAI STT-3.7)</td>
+              <td>6.6% (AssemblyAI STT-3.7)</td>
               <td>Lowest</td>
+            </tr>
+            <tr>
+              <td>Diarization error rate, pooled (61 meeting recordings)</td>
+              <td>
+                <strong>17.1%</strong>
+              </td>
+              <td>22.7% (AssemblyAI STT-3.7)</td>
+              <td>Lowest pooled DER</td>
             </tr>
             <tr>
               <td>English word error rate (344 files)</td>
@@ -281,19 +281,18 @@ export default function BenchmarksPage() {
         are scored the same way and are not part of the pooled figure above. Ours: production
         API, <strong>{VOXCONVERSE_DATES.ours}</strong>. Others: their public APIs,{" "}
         {VOXCONVERSE_DATES.others}. Zephyr scored 3.6% at the strict collar and 2.0% at 0.25 s,
-        against 9.1% and 6.7% for AssemblyAI, the next lowest.
+        against 9.0% and 6.6% for AssemblyAI STT-3.7, the next lowest. All 20 files were scored
+        for every model.
       </p>
       <Results
         head={["Model", "DER, strict", "DER, 0.25 s collar"]}
-        rows={VOXCONVERSE.map(([name, strict, collar, note]) => [
-          note ? `${name} (${note})` : name,
-          pct(strict),
-          pct(collar),
-        ])}
+        rows={VOXCONVERSE.map(([name, strict, collar]) => [name, pct(strict), pct(collar)])}
       />
       <p>
-        The AssemblyAI run pinned no model, so its row is the API&apos;s default model on that
-        day. Deepgram Nova-3 failed one file on every attempt, so its row is 19 of the 20 files.
+        Most of the difference is in missed speech and false alarms: Zephyr misses four to five
+        times less speech than the other models (0.9% of speaking time against 3.8% to 4.6%),
+        and marks less than half as much silence or noise as someone talking (1.9% against 4.7%
+        to 5.2%). On speaker confusion AssemblyAI STT-3.7 is lowest, at 0.2% against our 0.9%.
       </p>
 
       <h2 id="wer">English word error rate</h2>
