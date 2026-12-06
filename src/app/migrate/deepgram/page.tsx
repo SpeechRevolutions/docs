@@ -249,9 +249,10 @@ print(dg["results"]["channels"][0]["alternatives"][0]["transcript"])`}
       <p>
         Everything above is pre-recorded audio. For Deepgram&apos;s live WebSocket API, the
         migration is a URL change: <code>wss://api.speechrevolutions.com/v1/listen</code> speaks
-        Deepgram&apos;s streaming protocol, so a Deepgram streaming client, LiveKit&apos;s{" "}
-        <code>deepgram.STT</code>, Pipecat&apos;s <code>DeepgramSTTService</code> or Vapi keeps
-        working with your Speech Revolutions key. See{" "}
+        Deepgram&apos;s streaming protocol. The Deepgram Python, JavaScript and Go SDKs, LiveKit&apos;s{" "}
+        <code>deepgram.STT</code> (Python) and Pipecat&apos;s <code>DeepgramSTTService</code> were
+        tested against it with a Speech Revolutions key; some clients, including the Deepgram .NET
+        SDK, do not connect yet. See the tested clients and limits in{" "}
         <Link href="/api-reference/deepgram-compatible">Deepgram-compatible streaming</Link>, or{" "}
         <Link href="/streaming">real-time streaming</Link> for our own protocol and SDKs.
       </p>

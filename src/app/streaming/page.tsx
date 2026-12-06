@@ -539,7 +539,8 @@ asyncio.run(main("meeting.mp3"))`}
 
       <h2 id="integrations">Voice-agent frameworks</h2>
       <p>
-        LiveKit, Pipecat and Vapi can use streaming with a URL change. See{" "}
+        LiveKit (Python) and Pipecat can use streaming with a URL change, and there is an endpoint
+        for Vapi&apos;s custom transcriber. What was tested, and the limits, are on each page: see{" "}
         <Link href="/integrations/livekit">LiveKit</Link>,{" "}
         <Link href="/integrations/pipecat">Pipecat</Link>,{" "}
         <Link href="/integrations/vapi">Vapi</Link> and the{" "}

@@ -6,8 +6,73 @@ import Link from "next/link";
 export const metadata: Metadata = docMeta({
   title: "Deepgram-compatible streaming",
   description:
-    "wss://api.speechrevolutions.com/v1/listen speaks Deepgram's live-streaming protocol, so LiveKit, Pipecat, Vapi and the Deepgram SDKs switch with a URL change.",
+    "wss://api.speechrevolutions.com/v1/listen speaks Deepgram's live-streaming protocol: the clients tested against it, the setting each one needs, and what is not supported yet.",
 });
+
+// Each row was run against production on 2026-12-05/06: the client connected, authenticated and
+// received interim results, finals and the end-of-utterance events it reads.
+const TESTED: [string, string, string, string][] = [
+  [
+    "Deepgram Python SDK",
+    "deepgram-sdk 7.21.0",
+    'environment=DeepgramClientEnvironment(base="https://api.speechrevolutions.com", production="wss://api.speechrevolutions.com", agent="wss://api.speechrevolutions.com", agent_rest="https://api.speechrevolutions.com")',
+    "",
+  ],
+  [
+    "Deepgram JavaScript SDK",
+    "@deepgram/sdk 5.21.0",
+    'new DeepgramClient({ apiKey, baseUrl: "https://api.speechrevolutions.com" })',
+    "",
+  ],
+  [
+    "Deepgram Go SDK",
+    "deepgram-go-sdk/v3 3.12.0",
+    'interfaces.ClientOptions{Host: "api.speechrevolutions.com"}',
+    "Host only. A value with a scheme (wss://…) is refused with HTTP 400.",
+  ],
+  [
+    "LiveKit Agents (Python)",
+    "livekit-agents 1.9.1, livekit-plugins-deepgram 1.9.1",
+    'deepgram.STT(base_url="wss://api.speechrevolutions.com/v1/listen", api_key=...)',
+    "Streaming only; recognize() does not work.",
+  ],
+  [
+    "Pipecat",
+    "pipecat-ai 1.18.0",
+    'DeepgramSTTService(api_key=..., base_url="api.speechrevolutions.com")',
+    "",
+  ],
+  [
+    "TEN Framework",
+    "deepgram_ws_asr_python 0.1.1 with ten_ai_base 0.7.22",
+    'params.url: "wss://api.speechrevolutions.com/v1/listen", params.api_key',
+    "",
+  ],
+  [
+    "Vocode",
+    "vocode-core 0.1.114a2",
+    'DeepgramTranscriberConfig(ws_url="wss://api.speechrevolutions.com", api_key=...)',
+    "With PunctuationEndpointingConfig or DeepgramEndpointingConfig. TimeEndpointingConfig returns no finals.",
+  ],
+  [
+    "Bolna",
+    "0.11.79",
+    "DEEPGRAM_HOST=api.speechrevolutions.com DEEPGRAM_HOST_PROTOCOL=wss DEEPGRAM_AUTH_TOKEN=<key>",
+    "",
+  ],
+  [
+    "VideoSDK Agents",
+    "videosdk-agents 1.0.30, videosdk-plugins-deepgram 1.0.30",
+    'DeepgramSTT(api_key=..., base_url="wss://api.speechrevolutions.com/v1/listen")',
+    "",
+  ],
+  [
+    "Rasa",
+    "rasa-pro 3.22.3",
+    'asr: {name: deepgram, endpoint: "wss://api.speechrevolutions.com/v1/listen"}, key in DEEPGRAM_API_KEY',
+    "",
+  ],
+];
 
 export default function DeepgramCompatiblePage() {
   return (
@@ -15,11 +80,81 @@ export default function DeepgramCompatiblePage() {
       <h1>Deepgram-compatible streaming</h1>
       <p>
         <code>wss://api.speechrevolutions.com/v1/listen</code> speaks Deepgram&apos;s live
-        streaming protocol. Point any Deepgram streaming client at it with your Speech Revolutions
-        API key and it runs on our <Link href="/streaming">real-time streaming</Link>: LiveKit&apos;s{" "}
-        <code>deepgram.STT</code>, Pipecat&apos;s <code>DeepgramSTTService</code>, Vapi&apos;s
-        Deepgram credential, and the Deepgram SDKs.
+        streaming protocol and runs on our <Link href="/streaming">real-time streaming</Link>. It is
+        not a full copy of Deepgram: the clients below were run against it and work for live
+        streaming with the setting shown, and the <a href="#not-supported">list after them</a> says
+        what does not work yet.
       </p>
+
+      <h2 id="tested">Tested clients</h2>
+      <p>
+        Run against production on 2026-12-05 and 06 with your Speech Revolutions API key in place of
+        the Deepgram key. Each client connected and received interim results, finals and its
+        end-of-utterance events.
+      </p>
+      <div className="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Version tested</th>
+              <th>Setting</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TESTED.map(([client, version, setting, notes]) => (
+              <tr key={client}>
+                <td>{client}</td>
+                <td>{version}</td>
+                <td><code>{setting}</code></td>
+                <td>{notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="not-supported">Not supported yet</h2>
+      <ul>
+        <li>
+          <strong>Clients that send no <code>User-Agent</code> header.</strong> A WebSocket upgrade
+          without one is refused with HTTP 403. This stops the Deepgram .NET SDK (7.7.0), LiveKit
+          Agents for JavaScript (<code>@livekit/agents-plugin-deepgram</code> 1.11.1) and jambonz
+          (Deepgram vendor with a custom URI). The .NET SDK connects once you pass a{" "}
+          <code>User-Agent</code> in its <code>headers</code> option, though its handler for the
+          closing <code>Metadata</code> message still never fires. LiveKit Agents for JavaScript and
+          jambonz have no setting for it.
+        </li>
+        <li>
+          <strong>Prerecorded audio.</strong> There is no <code>POST /v1/listen</code>; it answers
+          404, so the SDKs&apos; prerecorded transcription calls and LiveKit&apos;s{" "}
+          <code>recognize()</code> fail. For files use{" "}
+          <Link href="/api-reference/transcribe">transcribe</Link> or the{" "}
+          <Link href="/api-reference/openai-compatible">OpenAI-compatible endpoint</Link>.
+        </li>
+        <li>
+          <strong>Staying open without audio.</strong> A session is closed (code 1011) about 30 s
+          after the last audio, whether or not the client sends <code>KeepAlive</code>. A 12 s
+          pause was fine in the Deepgram SDKs, LiveKit, Pipecat, TEN, Bolna and Rasa. After a longer pause, such as a muted microphone
+          or a call on hold, the client has to reconnect.
+        </li>
+        <li>
+          <strong>Container formats.</strong> Give <code>encoding</code> on every connection.
+          Without it the audio is read as 16 kHz <code>linear16</code>; MP3, WebM and WAV headers
+          are not detected. <code>opus</code>, <code>flac</code> and <code>linear32</code> are
+          refused.
+        </li>
+        <li>
+          <strong><code>multichannel=true</code>.</strong> It is ignored: you get one mixed stream,
+          and results always carry <code>channel_index [0,1]</code>.
+        </li>
+        <li>
+          <strong>HTTP 401 for a bad key.</strong> An invalid key is accepted and the socket is then
+          closed with code 1008. Several clients treat that as a dropped connection and reconnect
+          in a loop, so check the key first if you see repeated reconnects.
+        </li>
+      </ul>
 
       <h2 id="connect">Connect</h2>
       <p>
@@ -39,7 +174,7 @@ export default function DeepgramCompatiblePage() {
           <tbody>
             <tr>
               <td><code>encoding</code></td>
-              <td><code>linear16</code> (default), <code>mulaw</code>, <code>alaw</code></td>
+              <td>Required: <code>linear16</code>, <code>mulaw</code> or <code>alaw</code></td>
             </tr>
             <tr>
               <td><code>sample_rate</code></td>
@@ -47,7 +182,10 @@ export default function DeepgramCompatiblePage() {
             </tr>
             <tr>
               <td><code>channels</code></td>
-              <td>1–8 (two channels are mixed to mono; with more, only the first is transcribed)</td>
+              <td>
+                1–8 (two channels are mixed to mono; with more, only the first is transcribed).{" "}
+                <code>multichannel</code> is ignored.
+              </td>
             </tr>
             <tr>
               <td><code>language</code></td>
@@ -74,9 +212,14 @@ export default function DeepgramCompatiblePage() {
       </div>
       <p>
         Other parameters (<code>model</code>, <code>smart_format</code>…) are accepted and ignored.{" "}
-        <code>KeepAlive</code> is accepted; <code>Finalize</code> ends the current utterance now.
-        Finals arrive with <code>is_final</code> and <code>speech_final</code> both true; word times
-        within a final are spread over the utterance, which is flagged in the response metadata.
+        <code>Finalize</code> ends the current utterance when speech is pending (the final arrived
+        0.2–0.35 s later in testing); with nothing pending it returns nothing.{" "}
+        <code>KeepAlive</code> does not extend the session (see above). Finals arrive with{" "}
+        <code>is_final</code> and <code>speech_final</code> both true; word times within a final are
+        spread evenly over the utterance and word confidence is always 1.0. An interim&apos;s{" "}
+        <code>start</code> is the end of the previous final; the final carries the true start. The
+        closing <code>Metadata</code> message has an empty <code>created</code>, and its{" "}
+        <code>duration</code> is the end of the last final.
       </p>
 
       <h2 id="example">Example: phone audio</h2>

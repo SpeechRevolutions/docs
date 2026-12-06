@@ -16,7 +16,8 @@ export default function LiveKitPage() {
       <p>
         LiveKit&apos;s Deepgram plugin takes a <code>base_url</code>. Point it at our{" "}
         <Link href="/api-reference/deepgram-compatible">Deepgram-compatible endpoint</Link> with a
-        Speech Revolutions API key, and the agent streams to us. Nothing else in the agent changes.
+        Speech Revolutions API key, and the agent streams to us. Tested with{" "}
+        <code>livekit-agents</code> 1.9.1 and <code>livekit-plugins-deepgram</code> 1.9.1 (Python).
       </p>
       <CodeBlock
         language="python"
@@ -35,10 +36,25 @@ stt = deepgram.STT(
 # session = AgentSession(stt=stt, llm=..., tts=..., vad=...)`}
       />
       <p>
-        You get interim and final transcripts, start-of-speech events, and the agent&apos;s turn
-        handling as with Deepgram. Pricing is our{" "}
-        <Link href="/streaming">streaming</Link> rate.
+        You get interim and final transcripts with word times, and start-of-speech and
+        end-of-speech events. Pricing is our <Link href="/streaming">streaming</Link> rate.
       </p>
+      <p>Limits, as tested:</p>
+      <ul>
+        <li>
+          Streaming only. The plugin&apos;s non-streaming <code>recognize()</code> does not work
+          through this endpoint.
+        </li>
+        <li>
+          LiveKit Agents for JavaScript (<code>@livekit/agents-plugin-deepgram</code> 1.11.1) cannot
+          connect yet: its WebSocket upgrade carries no <code>User-Agent</code> header and is
+          refused with HTTP 403.
+        </li>
+        <li>
+          A session closes about 30 s after the last audio; see the{" "}
+          <Link href="/api-reference/deepgram-compatible#not-supported">endpoint&apos;s limits</Link>.
+        </li>
+      </ul>
     </>
   );
 }

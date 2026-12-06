@@ -16,7 +16,8 @@ export default function PipecatPage() {
       <p>
         Pipecat&apos;s <code>DeepgramSTTService</code> takes a <code>base_url</code>. Point it at
         our <Link href="/api-reference/deepgram-compatible">Deepgram-compatible endpoint</Link>{" "}
-        with a Speech Revolutions API key; the rest of the pipeline stays as it is.
+        with a Speech Revolutions API key; the rest of the pipeline stays as it is. Tested with{" "}
+        <code>pipecat-ai</code> 1.18.0.
       </p>
       <CodeBlock
         language="python"
@@ -35,6 +36,11 @@ stt = DeepgramSTTService(
         Interim and final transcriptions arrive as Pipecat&apos;s{" "}
         <code>InterimTranscriptionFrame</code> and <code>TranscriptionFrame</code>. Pricing is our{" "}
         <Link href="/streaming">streaming</Link> rate.
+      </p>
+      <p>
+        A session closes about 30 s after the last audio frame, even though Pipecat sends{" "}
+        <code>KeepAlive</code>. In testing, after 35 s without audio frames (a muted microphone)
+        Pipecat reconnected, but most of the next utterance was lost. A 12 s gap was fine.
       </p>
     </>
   );
