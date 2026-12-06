@@ -119,7 +119,7 @@ const LIVE_SHORT: [string, string][] = [
 
 /** Exactly what was called, so a reader can reproduce or contest the run. */
 const MODELS: [string, string][] = [
-  ["Speech Revolutions", "Zephyr (model: zephyr), as served by the production API"],
+  ["Speech Revolutions", "Zephyr (model: zephyr) for batch and Zephyr Realtime for streaming, as served by the production API"],
   ["AssemblyAI", "STT-3.7"],
   ["ElevenLabs", "Scribe v3 and Scribe v2"],
   ["Gladia", "Solaria-3 (English, diarization, timestamps); Solaria-1 with code switching on (language switching)"],
