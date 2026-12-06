@@ -184,7 +184,7 @@ Console.WriteLine(result.Text);`,
         <li>
           <strong>Zephyr</strong>, our speech-to-text engine, with the{" "}
           <Link href="/benchmarks">lowest pooled diarization error rate</Link> of the six models
-          in our benchmark suite (17.1% against 22.7% for the next best; production,
+          in our benchmark suite (17.1% against 22.7% for the next best, at a 0.25 s collar; production,
           2026-12-05)
         </li>
         <li>Speaker diarization and word-level timestamps</li>

@@ -33,7 +33,7 @@ export default function DiarizationGuidePage() {
           <Link href="/benchmarks">benchmarks page</Link> for the full
           provider-by-provider numbers and methodology, and{" "}
           <a href={`${SITE.landingUrl}/best-speaker-diarization-api`}>
-            speaker diarization measured across five APIs
+            speaker diarization measured across six models
           </a>{" "}
           for interview and meeting audio side by side.
         </p>

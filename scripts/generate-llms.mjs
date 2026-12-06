@@ -159,7 +159,7 @@ const llms = [
   "## When to use this API",
   "",
   "- Transcribing recorded audio or video: meetings, calls, interviews, podcasts, media archives",
-  "- You need to know WHO said what — speaker diarization (+$0.02/hr) has the lowest pooled diarization error rate of the models in our benchmark suite",
+  "- You need to know who spoke when: speaker diarization (+$0.02/hr) has the lowest pooled diarization error rate of the models in our benchmark suite",
   "- You need word-level timestamps, or subtitles as SRT or VTT",
   "- The audio may be in any of 99+ languages, including switching language mid-file",
   "",

@@ -40,6 +40,20 @@ const DER: [string, number, number, number, number, number][] = [
   ["Deepgram Nova-3", 21.0, 29.0, 28.5, 60.9, 29.7],
 ];
 
+/**
+ * VoxConverse dev, 20 recordings: DER at the strict 0 s collar and at 0.25 s, percent, then a
+ * note. The same rows as landing/src/content/diarization.ts (VOXCONVERSE_DER).
+ */
+const VOXCONVERSE_DATES = { ours: "2026-12-06", others: "2026-11-15" } as const;
+const VOXCONVERSE: [string, number, number, string][] = [
+  ["Speech Revolutions Zephyr", 3.6, 2.0, ""],
+  ["AssemblyAI", 9.1, 6.7, "API default model on the day"],
+  ["Deepgram Nova-3", 9.4, 7.1, "19 of the 20 files"],
+  ["ElevenLabs Scribe v2", 10.7, 8.2, ""],
+  ["ElevenLabs Scribe v3", 11.0, 8.5, ""],
+  ["Gladia Solaria-1", 11.1, 8.6, ""],
+];
+
 /** English WER, 344 files: overall, 95% interval, LibriSpeech clean / other, Earnings21, SPGISpeech. */
 const ENGLISH: [string, string, string, string, string, string, string][] = [
   ["Speech Revolutions Zephyr", "7.22", "6.37 to 8.09", "1.39", "3.45", "7.31", "2.69"],
@@ -260,6 +274,28 @@ export default function BenchmarksPage() {
         published model card, use the strict figures.
       </p>
 
+      <h3 id="voxconverse">Interviews and talk shows: VoxConverse</h3>
+      <p>
+        Twenty recordings from the VoxConverse dev set, with two to four speakers and three to
+        twenty minutes each: closer to podcast and interview audio than the meeting sets. They
+        are scored the same way and are not part of the pooled figure above. Ours: production
+        API, <strong>{VOXCONVERSE_DATES.ours}</strong>. Others: their public APIs,{" "}
+        {VOXCONVERSE_DATES.others}. Zephyr scored 3.6% at the strict collar and 2.0% at 0.25 s,
+        against 9.1% and 6.7% for AssemblyAI, the next lowest.
+      </p>
+      <Results
+        head={["Model", "DER, strict", "DER, 0.25 s collar"]}
+        rows={VOXCONVERSE.map(([name, strict, collar, note]) => [
+          note ? `${name} (${note})` : name,
+          pct(strict),
+          pct(collar),
+        ])}
+      />
+      <p>
+        The AssemblyAI run pinned no model, so its row is the API&apos;s default model on that
+        day. Deepgram Nova-3 failed one file on every attempt, so its row is 19 of the 20 files.
+      </p>
+
       <h2 id="wer">English word error rate</h2>
       <p>
         344 files from LibriSpeech, Earnings21 and SPGISpeech, with the same text normaliser for
@@ -431,7 +467,7 @@ export default function BenchmarksPage() {
             </tr>
             <tr>
               <td>Diarization</td>
-              <td>AMI-SDM, AMI Mix-Headset, NOTSOFAR-1, DiPCo</td>
+              <td>AMI-SDM, AMI Mix-Headset, NOTSOFAR-1, DiPCo (pooled); VoxConverse dev (reported separately)</td>
               <td>
                 DER at the standard 0.25 s collar (the figure on this site), strict
                 DER at collar 0, cpWER, speaker error, missed speech, false alarm —
