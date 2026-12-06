@@ -10,7 +10,8 @@ export const metadata: Metadata = docMeta({
 });
 
 // Each row was run against production on 2026-12-05/06: the client connected, authenticated and
-// received interim results, finals and the end-of-utterance events it reads.
+// received interim results, finals and the end-of-utterance events it reads. LiveKit Agents (JS)
+// and jambonz were run on 2026-12-06 after the endpoint stopped requiring a User-Agent header.
 const TESTED: [string, string, string, string][] = [
   [
     "Deepgram Python SDK",
@@ -34,6 +35,12 @@ const TESTED: [string, string, string, string][] = [
     "LiveKit Agents (Python)",
     "livekit-agents 1.9.1, livekit-plugins-deepgram 1.9.1",
     'deepgram.STT(base_url="wss://api.speechrevolutions.com/v1/listen", api_key=...)',
+    "Streaming only; recognize() does not work.",
+  ],
+  [
+    "LiveKit Agents (JavaScript)",
+    "@livekit/agents 1.11.1, @livekit/agents-plugin-deepgram 1.11.1",
+    'new deepgram.STT({ baseUrl: "wss://api.speechrevolutions.com", apiKey })',
     "Streaming only; recognize() does not work.",
   ],
   [
@@ -71,6 +78,12 @@ const TESTED: [string, string, string, string][] = [
     "rasa-pro 3.22.3",
     'asr: {name: deepgram, endpoint: "wss://api.speechrevolutions.com/v1/listen"}, key in DEEPGRAM_API_KEY',
     "",
+  ],
+  [
+    "jambonz, Deepgram vendor with a custom URI",
+    "mod_deepgram_transcribe from drachtio-freeswitch-mrf 0.9.6",
+    'deepgramSttUri: "api.speechrevolutions.com", deepgramSttUseTls: true',
+    "The FreeSWITCH module was run on its own, with one mono call. A full jambonz install and stereo were not run.",
   ],
 ];
 
@@ -118,13 +131,14 @@ export default function DeepgramCompatiblePage() {
       <h2 id="not-supported">Not supported yet</h2>
       <ul>
         <li>
-          <strong>Clients that send no <code>User-Agent</code> header.</strong> A WebSocket upgrade
-          without one is refused with HTTP 403. This stops the Deepgram .NET SDK (7.7.0), LiveKit
-          Agents for JavaScript (<code>@livekit/agents-plugin-deepgram</code> 1.11.1) and jambonz
-          (Deepgram vendor with a custom URI). The .NET SDK connects once you pass a{" "}
-          <code>User-Agent</code> in its <code>headers</code> option, though its handler for the
-          closing <code>Metadata</code> message still never fires. LiveKit Agents for JavaScript and
-          jambonz have no setting for it.
+          <strong>The Deepgram .NET SDK&apos;s <code>Metadata</code> event.</strong> With{" "}
+          <code>baseAddress: &quot;api.speechrevolutions.com&quot;</code> the .NET SDK (7.7.0)
+          connects and receives interim results, finals, <code>SpeechStarted</code> and{" "}
+          <code>UtteranceEnd</code>, and closes normally. Its handler for the closing{" "}
+          <code>Metadata</code> message never fires: our message has an empty{" "}
+          <code>created</code>, which the SDK cannot read as a date. Do not wait for that event.
+          (Run on 2026-12-06. Since that day this endpoint no longer needs a{" "}
+          <code>User-Agent</code> header, so the SDK needs no extra <code>headers</code> option.)
         </li>
         <li>
           <strong>Prerecorded audio.</strong> There is no <code>POST /v1/listen</code>; it answers
@@ -161,7 +175,8 @@ export default function DeepgramCompatiblePage() {
         Authenticate as Deepgram clients do: <code>Authorization: Token &lt;key&gt;</code> (or{" "}
         <code>Bearer</code>), the <code>token, &lt;key&gt;</code> subprotocol, <code>X-API-Key</code>{" "}
         or <code>?token=</code>. Send binary audio frames; send{" "}
-        <code>{"{"}&quot;type&quot;: &quot;CloseStream&quot;{"}"}</code> at the end.
+        <code>{"{"}&quot;type&quot;: &quot;CloseStream&quot;{"}"}</code> at the end. A{" "}
+        <code>User-Agent</code> header is not required on this endpoint.
       </p>
       <div className="table-scroll">
         <table>

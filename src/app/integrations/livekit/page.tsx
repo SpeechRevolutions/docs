@@ -39,16 +39,29 @@ stt = deepgram.STT(
         You get interim and final transcripts with word times, and start-of-speech and
         end-of-speech events. Pricing is our <Link href="/streaming">streaming</Link> rate.
       </p>
+      <h2 id="javascript">JavaScript</h2>
+      <p>
+        LiveKit Agents for JavaScript works the same way. Tested on 2026-12-06 with{" "}
+        <code>@livekit/agents</code> 1.11.1 and <code>@livekit/agents-plugin-deepgram</code> 1.11.1.
+        Here <code>baseUrl</code> is the host only; the plugin adds <code>/v1/listen</code>.
+      </p>
+      <CodeBlock
+        language="typescript"
+        code={`// npm install @livekit/agents @livekit/agents-plugin-deepgram
+import { STT } from "@livekit/agents-plugin-deepgram";
+
+const stt = new STT({
+  baseUrl: "wss://api.speechrevolutions.com",
+  apiKey: process.env.SPEECHREVOLUTIONS_API_KEY,
+  language: "en",
+  interimResults: true,
+});`}
+      />
       <p>Limits, as tested:</p>
       <ul>
         <li>
-          Streaming only. The plugin&apos;s non-streaming <code>recognize()</code> does not work
-          through this endpoint.
-        </li>
-        <li>
-          LiveKit Agents for JavaScript (<code>@livekit/agents-plugin-deepgram</code> 1.11.1) cannot
-          connect yet: its WebSocket upgrade carries no <code>User-Agent</code> header and is
-          refused with HTTP 403.
+          Streaming only, in both languages. The plugin&apos;s non-streaming{" "}
+          <code>recognize()</code> does not work through this endpoint.
         </li>
         <li>
           A session closes about 30 s after the last audio; see the{" "}

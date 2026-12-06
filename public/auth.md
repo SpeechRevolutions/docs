@@ -15,7 +15,7 @@ X-API-Key: stt_<64 hex characters>
 - Send it on every request, including the streaming endpoints.
 - The native `/api/v1/*` routes take `X-API-Key` only; `Authorization: Bearer` is **not** accepted there.
 - The compatibility routes also take their own client's header: `Authorization: Bearer` on the OpenAI-compatible `/v1/audio/transcriptions`, and `Authorization: Token` or `Bearer` on the Deepgram-compatible `/v1/listen`.
-- A request with no `User-Agent` is rejected at the edge before it reaches the API, so set one.
+- Set a `User-Agent`. A request with none is rejected at the edge (`403`) before it reaches the API on every route except five: `/api/v1/transcribe`, `/api/v1/stream`, `/v1/audio/transcriptions`, `/v1/listen` and `/v1/vapi`.
 
 ## Getting a key
 
@@ -45,7 +45,7 @@ within an hour at the latest, and usually immediately.
 - `429` — over the per-key rate limit for that endpoint; retry with backoff.
 - `403` with an HTML body — refused at the edge before the key was read. It does not mean the
   key is bad. Causes: more than 2,000 requests in 5 minutes from one IP address (all keys and
-  endpoints together; wait a few minutes and slow down), a missing `User-Agent`, or a
+  endpoints together; wait a few minutes and slow down), a missing `User-Agent` (on any route other than the five above), or a
   `callback_url` / audio URL that is not a public address.
 
 ## Webhooks

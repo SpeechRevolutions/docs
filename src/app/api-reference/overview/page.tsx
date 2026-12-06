@@ -157,8 +157,9 @@ export default function ApiOverviewPage() {
               </td>
               <td>Unknown, malformed or revoked API key. (A request with no <code>X-API-Key</code> header at all gets <code>422</code>.)</td>
               <td>
-                Check the <code>X-API-Key</code> header. A request with no{" "}
-                <code>User-Agent</code> header is also rejected.
+                Check the <code>X-API-Key</code> header. Also send a{" "}
+                <code>User-Agent</code> header: without one most routes answer{" "}
+                <code>403</code> (see that row).
               </td>
             </tr>
             <tr>
@@ -209,11 +210,15 @@ export default function ApiOverviewPage() {
               </td>
               <td>
                 Refused at the edge: too many requests from your IP address, no{" "}
-                <code>User-Agent</code>, or a non-public <code>callback_url</code> or audio URL.
+                <code>User-Agent</code> header, or a non-public <code>callback_url</code> or
+                audio URL. Five routes accept a request with no <code>User-Agent</code>:{" "}
+                <code>/api/v1/transcribe</code>, <code>/api/v1/stream</code>,{" "}
+                <code>/v1/audio/transcriptions</code>, <code>/v1/listen</code> and{" "}
+                <code>/v1/vapi</code>. Every other route refuses it.
               </td>
               <td>
                 Not a key problem (a bad key is <code>401</code>). Slow down and retry after a
-                few minutes, or fix the URL.
+                few minutes, set a <code>User-Agent</code>, or fix the URL.
               </td>
             </tr>
             <tr>

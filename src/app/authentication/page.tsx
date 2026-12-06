@@ -114,8 +114,11 @@ using var other = new SpeechRevolutionsClient("stt_…");    // or pass it`,
                 Refused at the edge before the key was read. This is not a bad key (that is{" "}
                 <code>401</code>). The usual causes are too many requests from one IP address
                 (more than 2,000 in 5 minutes, across all keys and endpoints; wait a few minutes),
-                a missing <code>User-Agent</code>, or a <code>callback_url</code> or audio URL
-                that is not a public address.
+                a missing <code>User-Agent</code> header, or a <code>callback_url</code> or audio
+                URL that is not a public address. A request with no <code>User-Agent</code> is
+                accepted on five routes only (<code>/api/v1/transcribe</code>,{" "}
+                <code>/api/v1/stream</code>, <code>/v1/audio/transcriptions</code>,{" "}
+                <code>/v1/listen</code> and <code>/v1/vapi</code>) and refused on every other.
               </td>
             </tr>
           </tbody>

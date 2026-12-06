@@ -66,6 +66,10 @@ const REPLAYED: [string, string, string][] = [
   ["xiaozhi-esp32-server", "commit 4095993", "Full endpoint URL."],
   ["Dictate (Android)", "commit eb28249", ""],
   ["Whisper To Input (Android)", "0.4", "Full endpoint URL."],
+  // Replayed on 2026-12-06 with no User-Agent header, which these three do not send.
+  ["Whispering", "8.0.0", ""],
+  ["Screenpipe", "0.4.59", "Endpoint is the host without /v1. The transcription request only: its settings test also calls other paths and was not checked."],
+  ["baibot", "commit 9216429", ""],
 ];
 
 function ClientTable({ rows }: { rows: [string, string, string][] }) {
@@ -269,12 +273,6 @@ console.log(result.text);`,
 
       <h2 id="known-failures">Known failures</h2>
       <ul>
-        <li>
-          <strong>Requests without a <code>User-Agent</code> header are refused with 403.</strong>{" "}
-          Workaround: send one. Screenpipe (0.4.59) sends none by default; with a custom header{" "}
-          <code>User-Agent: screenpipe</code> added in its settings, its request is accepted.
-          Whispering (8.0.0) and baibot send none, so they get the 403.
-        </li>
         <li>
           <strong>WebM recorded by a browser in time slices is rejected</strong> (502,{" "}
           <code>duration_resolution_failed</code>). This is what{" "}

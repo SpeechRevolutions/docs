@@ -24,9 +24,8 @@ export default function VapiPage() {
         authentication, refusal of a bad or missing credential, the split of Vapi&apos;s stereo
         audio into customer and assistant channels, <code>?assistant=true</code> and{" "}
         <code>?language=en</code>. It has not yet been run on a Vapi account, so treat the steps
-        below as untested on Vapi itself. One thing to check on your first call: the endpoint
-        refuses a WebSocket upgrade that has no <code>User-Agent</code> header (HTTP 403), and
-        Vapi&apos;s documentation does not say whether its servers send one.
+        below as untested on Vapi itself. The endpoint accepts a connection with or without a{" "}
+        <code>User-Agent</code> header.
       </p>
       <ol>
         <li>
