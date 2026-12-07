@@ -12,6 +12,9 @@ API key in a header. There is no OAuth flow, no token exchange and no scopes.
 X-API-Key: stt_<64 hex characters>
 ```
 
+- Get a key in the console at https://console.speechrevolutions.com, or, as an agent with no human
+  sign-up, buy one at the agent storefront https://agents.speechrevolutions.com (free $10 trial or
+  prepaid credit; buying steps at https://agents.speechrevolutions.com/llms-full.txt?src=auth-md).
 - Send it on every request, including the streaming endpoints.
 - The native `/api/v1/*` routes take `X-API-Key` only; `Authorization: Bearer` is **not** accepted there.
 - The compatibility routes also take their own client's header: `Authorization: Bearer` on the OpenAI-compatible `/v1/audio/transcriptions`, and `Authorization: Token` or `Bearer` on the Deepgram-compatible `/v1/listen`.

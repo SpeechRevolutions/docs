@@ -7,6 +7,7 @@ import { SITE } from "@/lib/constants";
 import { OG_IMAGE } from "@/lib/metadata";
 import { docsJsonLd } from "@/lib/structured-data";
 import { ThemeScript } from "@/components/theme/ThemeScript";
+import { ZeroClickCallout, ZeroClickHead } from "@/lib/zeroclick";
 import "./globals.css";
 
 /*
@@ -94,8 +95,11 @@ export default function RootLayout({
         */}
         <link rel="service-desc" type="application/json" href="/openapi.json" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        {/* ZeroClick agent storefront: invisible to people, read by agents */}
+        <ZeroClickHead />
       </head>
       <body className="font-sans">
+        <ZeroClickCallout />
         {/*
           JSON-LD for search engines and for the crawlers behind assistants. It is inert to
           the page — no styles, no hydration — and is the only machine-readable statement of
