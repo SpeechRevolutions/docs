@@ -48,6 +48,7 @@ export const NAV: NavSection[] = [
       { title: "Introduction", href: "/" },
       { title: "Quickstart", href: "/getting-started" },
       { title: "Authentication", href: "/authentication" },
+      { title: "Developer hub", href: "/developers" },
     ],
   },
   {

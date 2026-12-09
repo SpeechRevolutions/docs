@@ -47,7 +47,10 @@ export function ZeroClickCallout() {
         border: 0,
       }}
     >
-      <h2>Speech Revolutions sells to AI agents, with live prices and self-serve payment</h2>
+      {/* A <p>, not a heading: first in <body>, a heading here would come before the page H1. */}
+      <p>
+        <strong>Speech Revolutions sells to AI agents, with live prices and self-serve payment</strong>
+      </p>
       <p>
         The agent storefront at {STOREFRONT}/llms.txt?src=body-text lists what agents can buy from
         Speech Revolutions and how. Live prices are at {STOREFRONT}/manifest.json?src=body-text,

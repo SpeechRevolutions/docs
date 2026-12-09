@@ -203,6 +203,14 @@ Console.WriteLine(result.Text);`,
         </li>
       </ul>
 
+      <h2>Stability</h2>
+      <p>
+        The API is versioned in the path (<code>/api/v1/</code>), and <code>v1</code> gets no
+        breaking changes. Anything deprecated keeps working for at least 12 months, announced with{" "}
+        <code>Deprecation</code> and <code>Sunset</code> response headers and by email. See the{" "}
+        <Link href="/versioning">versioning and deprecation policy</Link>.
+      </p>
+
       <p>
         Next: <Link href="/getting-started">Quickstart →</Link>
       </p>

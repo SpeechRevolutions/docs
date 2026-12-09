@@ -14,6 +14,7 @@ export const PRICING = {
   standardPerMinute: 0.0015,
   standardPerHour: 0.09,
   streamingPerHour: 0.15,
+  signupCredit: 10,
 } as const;
 
 /** Batch add-ons, per audio hour, charged only on requests that turn them on. */

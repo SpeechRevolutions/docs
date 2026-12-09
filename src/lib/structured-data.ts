@@ -45,6 +45,14 @@ export function docsJsonLd() {
           "https://www.npmjs.com/package/speechrevolutions",
           "https://www.nuget.org/packages/SpeechRevolutions",
         ],
+        // Same as landing's: country only until the registered address is confirmed.
+        address: { "@type": "PostalAddress", addressCountry: "US" },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: `sales@${SITE.domain}`,
+          url: `${SITE.landingUrl}/contact`,
+        },
       },
       {
         "@type": "WebSite",

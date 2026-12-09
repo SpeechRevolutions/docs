@@ -3,6 +3,7 @@ import { DocsHeader } from "@/components/DocsHeader";
 import { DocsSidebar } from "@/components/DocsSidebar";
 import { PageActions } from "@/components/PageActions";
 import { TableOfContents } from "@/components/TableOfContents";
+import { SITE } from "@/lib/constants";
 import type { ReactNode } from "react";
 
 export function DocsShell({ children }: { children: ReactNode }) {
@@ -21,6 +22,16 @@ export function DocsShell({ children }: { children: ReactNode }) {
               <PageActions />
             </div>
             <div data-pagefind-body>{children}</div>
+            {/* Company pages live on www; linked from every docs page so people and agents
+                checking who runs this API find them from here too. */}
+            <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline/10 pt-6 text-sm text-zinc-400">
+              <a className="hover:text-fg" href={`${SITE.landingUrl}/about`}>About</a>
+              <a className="hover:text-fg" href={`${SITE.landingUrl}/contact`}>Contact</a>
+              <a className="hover:text-fg" href={`${SITE.landingUrl}/privacy`}>Privacy</a>
+              <a className="hover:text-fg" href={`${SITE.landingUrl}/terms`}>Terms</a>
+              <a className="hover:text-fg" href={`${SITE.landingUrl}/pricing`}>Pricing</a>
+              <a className="hover:text-fg" href="/developers/">Developer hub</a>
+            </footer>
           </div>
         </main>
         <TableOfContents />

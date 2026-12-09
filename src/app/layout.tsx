@@ -8,6 +8,7 @@ import { OG_IMAGE } from "@/lib/metadata";
 import { docsJsonLd } from "@/lib/structured-data";
 import { ThemeScript } from "@/components/theme/ThemeScript";
 import { ZeroClickCallout, ZeroClickHead } from "@/lib/zeroclick";
+import { WebMcpTools } from "@/components/WebMcpTools";
 import "./globals.css";
 
 /*
@@ -109,6 +110,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(docsJsonLd()) }}
         />
+        {/* WebMCP: read-only tools for browser agents (does nothing where unsupported) */}
+        <WebMcpTools />
         <DocsShell>{children}</DocsShell>
       </body>
     </html>
