@@ -144,11 +144,23 @@ jobs:
               --content-type "application/json; charset=utf-8" \
               --cache-control "public, max-age=0, must-revalidate"
           done
+          # RFC 9727 API catalog: no extension, so s3 sync can't guess its type. Mirrored from www at build.
+          if [ -f out/.well-known/api-catalog ]; then
+            aws s3 cp out/.well-known/api-catalog "s3://${BUCKET}/.well-known/api-catalog" --only-show-errors \
+              --content-type 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' \
+              --cache-control "public, max-age=0, must-revalidate"
+          fi
       - name: Fix the text content types
         run: |
           for f in llms.txt llms-full.txt auth.md; do
             [ -f "out/$f" ] || continue
             aws s3 cp "out/$f" "s3://${BUCKET}/$f" --only-show-errors \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=0, must-revalidate"
+          done
+          # Per-section llms.txt (/guides/llms.txt, ...).
+          find out -mindepth 2 -name "llms.txt" -not -path "out/_next/*" | while read -r f; do
+            aws s3 cp "$f" "s3://${BUCKET}/${f#out/}" --only-show-errors \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=0, must-revalidate"
           done

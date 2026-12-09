@@ -1,68 +1,110 @@
 {
-  "$comment": "Agentic Resource Discovery. Spec v0.91 (github.com/ards-project/ard-spec), authored at Google, Microsoft and Hugging Face on the Linux Foundation AI Catalog data model. It points an agent at the machine-readable things we publish instead of making it guess from HTML. Mirrored at /.well-known/ai-catalog.json, the predecessor path, for readers written before the rename. Keep the two byte-identical.",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Speech Revolutions",
+    "identifier": "did:web:www.speechrevolutions.com",
+    "documentationUrl": "https://docs.speechrevolutions.com/"
+  },
   "entries": [
     {
       "identifier": "urn:air:speechrevolutions.com:api:speech-to-text",
+      "trustManifest": {
+        "identity": "did:web:www.speechrevolutions.com",
+        "identityType": "did"
+      },
       "displayName": "Speech Revolutions Speech-to-Text API",
-      "description": "Batch speech-to-text: submit recorded audio, receive a transcript with word-level timestamps, and speaker labels on request, in JSON, TXT, SRT, VTT, DOCX or PDF. Automatic language detection across 99+ languages. $0.09 per audio hour, billed by the second; speaker diarization and other add-ons are charged per hour only when requested. Real-time streaming over WebSocket is $0.15 per session hour.",
+      "description": "Speech-to-text for recorded files and live audio: submit recorded audio and receive a transcript with word-level timestamps in JSON, TXT, SRT, VTT, DOCX or PDF, or stream live audio over WebSocket. Automatic language detection across 99+ languages. $0.09 per audio hour for batch; diarization and other add-ons priced separately.",
       "type": "application/openapi+json",
       "url": "https://docs.speechrevolutions.com/openapi.json",
+      "auth": {
+        "status": "required",
+        "type": "apiKey",
+        "documentationUrl": "https://www.speechrevolutions.com/auth.md"
+      },
       "representativeQueries": [
         "transcribe an audio file",
-        "speech to text API",
-        "transcribe a recording with speaker labels",
+        "speech to text API with speaker diarization",
         "who said what in this meeting recording",
         "get word-level timestamps from audio",
-        "transcribe a podcast episode",
         "generate SRT subtitles from a video"
       ]
     },
     {
-      "identifier": "urn:air:speechrevolutions.com:mcp:transcription",
-      "displayName": "Speech Revolutions MCP Server",
-      "description": "Local stdio MCP server exposing five tools: transcribe_audio, submit_transcription_job, check_job, get_transcript and list_jobs. Runs via `npx -y speechrevolutions mcp` and authenticates with SPEECHREVOLUTIONS_API_KEY.",
-      "type": "application/vnd.mcp-server+json",
-      "url": "https://docs.speechrevolutions.com/mcp",
+      "identifier": "urn:air:speechrevolutions.com:mcp:docs",
+      "trustManifest": {
+        "identity": "did:web:www.speechrevolutions.com",
+        "identityType": "did"
+      },
+      "displayName": "Speech Revolutions docs MCP server",
+      "description": "Remote MCP server (Streamable HTTP, no key): search the docs, read a docs page, get pricing and diarization benchmarks.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.speechrevolutions.com/mcp/server-card",
+      "capabilities": [
+        "search_docs",
+        "read_docs_page",
+        "get_product_facts"
+      ],
+      "auth": {
+        "status": "none"
+      },
       "representativeQueries": [
-        "MCP server for transcription",
-        "speech to text MCP",
-        "transcribe audio from Claude",
-        "give my assistant the ability to transcribe audio"
+        "Speech Revolutions documentation",
+        "how much does Speech Revolutions cost",
+        "best speaker diarization API benchmarks"
       ]
     },
     {
-      "identifier": "urn:air:speechrevolutions.com:mcp:docs",
-      "displayName": "Speech Revolutions docs MCP server",
-      "description": "Remote MCP server (Streamable HTTP, no key): search these docs, read a page, get pricing and measured diarization results.",
-      "type": "application/mcp-server-card+json",
-      "url": "https://www.speechrevolutions.com/mcp/server-card",
+      "identifier": "urn:air:speechrevolutions.com:mcp:transcription",
+      "trustManifest": {
+        "identity": "did:web:www.speechrevolutions.com",
+        "identityType": "did"
+      },
+      "displayName": "Speech Revolutions transcription MCP server",
+      "description": "Local stdio MCP server with five tools: transcribe_audio, submit_transcription_job, check_job, get_transcript, list_jobs. Run `npx -y speechrevolutions mcp` with SPEECHREVOLUTIONS_API_KEY set.",
+      "type": "application/vnd.mcp-server+json",
+      "url": "https://docs.speechrevolutions.com/mcp/",
+      "auth": {
+        "status": "required",
+        "type": "apiKey",
+        "documentationUrl": "https://www.speechrevolutions.com/auth.md"
+      },
       "representativeQueries": [
-        "Speech Revolutions documentation MCP",
-        "search Speech Revolutions docs"
+        "MCP server for transcription",
+        "transcribe audio from Claude"
       ]
+    },
+    {
+      "identifier": "urn:air:speechrevolutions.com:skill:transcription",
+      "trustManifest": {
+        "identity": "did:web:www.speechrevolutions.com",
+        "identityType": "did"
+      },
+      "displayName": "Speech Revolutions transcription skill",
+      "description": "Agent skill (SKILL.md) for transcribing files with speaker labels, timestamps and subtitles.",
+      "type": "text/markdown",
+      "url": "https://www.speechrevolutions.com/.well-known/agent-skills/speech-revolutions-transcription/SKILL.md"
     },
     {
       "identifier": "urn:air:speechrevolutions.com:docs:index",
-      "displayName": "Speech Revolutions Documentation",
-      "description": "API reference, SDK guides and quickstarts. Every page has a Markdown twin at the same URL with .md appended.",
+      "trustManifest": {
+        "identity": "did:web:www.speechrevolutions.com",
+        "identityType": "did"
+      },
+      "displayName": "Speech Revolutions documentation index",
+      "description": "Every docs page, with a Markdown twin at the same URL plus .md.",
       "type": "text/plain",
-      "url": "https://docs.speechrevolutions.com/llms.txt",
-      "representativeQueries": [
-        "Speech Revolutions documentation",
-        "Speech Revolutions API reference",
-        "how do I authenticate with Speech Revolutions"
-      ]
+      "url": "https://docs.speechrevolutions.com/llms.txt"
     },
     {
       "identifier": "urn:air:speechrevolutions.com:docs:auth",
-      "displayName": "Speech Revolutions Authentication Guide",
-      "description": "How to obtain and send an API key. Keys are self-serve from the console; new accounts receive $10 of credit with no card required.",
+      "trustManifest": {
+        "identity": "did:web:www.speechrevolutions.com",
+        "identityType": "did"
+      },
+      "displayName": "Speech Revolutions authentication walkthrough",
+      "description": "How to get and send an API key (auth.md).",
       "type": "text/markdown",
-      "url": "https://docs.speechrevolutions.com/auth.md",
-      "representativeQueries": [
-        "Speech Revolutions API key",
-        "how to authenticate with the Speech Revolutions API"
-      ]
+      "url": "https://www.speechrevolutions.com/auth.md"
     }
   ]
 }

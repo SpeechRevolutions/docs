@@ -145,6 +145,16 @@ for await (const { file, route } of pages()) {
   const target = route === "/" ? join(OUT, "index.md") : join(OUT, `${route.slice(1)}.md`);
   await writeFile(target, `${header}\n${markdown}\n`, "utf8");
 
+  // Point each page at its Markdown twin, so an agent reading the HTML finds the clean copy.
+  const mdUrl = `${SITE}${route === "/" ? "/index" : route}.md`;
+  if (!html.includes('type="text/markdown"')) {
+    await writeFile(
+      file,
+      html.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdUrl}"/></head>`),
+      "utf8",
+    );
+  }
+
   index.push({ route, title, description, markdown });
 }
 
@@ -231,4 +241,52 @@ const full = [
 
 await writeFile(join(OUT, "llms-full.txt"), full, "utf8");
 
-console.log(`llms.txt, llms-full.txt + ${index.length} page markdown files written to out/`);
+// One llms.txt per top-level section (/guides/llms.txt, /api-reference/llms.txt, ...), for agents
+// that only need one part of the docs.
+const sections = new Map();
+for (const page of index) {
+  const top = page.route.split("/")[1];
+  if (!top) continue;
+  if (!sections.has(top)) sections.set(top, []);
+  sections.get(top).push(page);
+}
+for (const [top, pagesIn] of sections) {
+  if (pagesIn.length < 2) continue;
+  const heading = pagesIn.find((p) => p.route === `/${top}`)?.title ?? top;
+  const body = [
+    `# Speech Revolutions Docs: ${heading}`,
+    "",
+    `> The ${heading} section of ${SITE}. Whole-site index: ${SITE}/llms.txt`,
+    "",
+    ...pagesIn.map(
+      ({ route, title, description }) => `- [${title}](${SITE}${route}.md)${description ? `: ${description}` : ""}`,
+    ),
+    "",
+  ].join("\n");
+  await writeFile(join(OUT, top, "llms.txt"), body, "utf8");
+}
+
+// www is the source of truth for pricing and the discovery catalogs; docs serves the same files
+// so an agent landing here finds them without a hop. If www can't be reached, the committed
+// copies in public/ stay (and pricing.md is simply absent).
+const WWW = "https://www.speechrevolutions.com";
+for (const [from, to] of [
+  ["/pricing.md", "pricing.md"],
+  ["/.well-known/ard.json", ".well-known/ard.json"],
+  ["/.well-known/ai-catalog.json", ".well-known/ai-catalog.json"],
+  ["/.well-known/api-catalog", ".well-known/api-catalog"],
+]) {
+  try {
+    const res = await fetch(`${WWW}${from}`, { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(String(res.status));
+    const text = await res.text();
+    if (to.endsWith(".json") || to.endsWith("api-catalog")) JSON.parse(text);
+    await writeFile(join(OUT, to), text, "utf8");
+  } catch (e) {
+    console.warn(`mirror ${from} from www skipped: ${e.message}`);
+  }
+}
+
+console.log(
+  `llms.txt, llms-full.txt, ${[...sections.values()].filter((p) => p.length >= 2).length} section llms.txt + ${index.length} page markdown files written to out/`,
+);

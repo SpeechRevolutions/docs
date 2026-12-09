@@ -1,0 +1,51 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.speechrevolutions.com/",
+      "item": [
+        {
+          "href": "https://docs.speechrevolutions.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1",
+          "title": "Speech Revolutions API"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.speechrevolutions.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1",
+          "title": "Speech Revolutions API (OpenAPI 3.1)"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://docs.speechrevolutions.com/",
+          "type": "text/html",
+          "title": "Documentation"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://www.speechrevolutions.com/auth.md",
+          "type": "text/markdown",
+          "title": "Authentication"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://www.speechrevolutions.com/status",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.speechrevolutions.com/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://docs.speechrevolutions.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1",
+          "title": "Speech Revolutions API"
+        }
+      ]
+    }
+  ]
+}
