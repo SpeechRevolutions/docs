@@ -6,11 +6,17 @@ description, including the security scheme, is at https://docs.speechrevolutions
 
 ## Scheme
 
-API key in a header. There is no OAuth flow, no token exchange and no scopes.
+API key in a header:
 
 ```
 X-API-Key: stt_<64 hex characters>
 ```
+
+A static key from the console, or one issued by OAuth 2.1 (authorization code + PKCE, the console
+as authorization server, metadata at https://console.speechrevolutions.com/.well-known/oauth-authorization-server).
+The OAuth access token is itself a 24-hour API key with a rotating refresh token, sent the same way.
+Protected-resource metadata (RFC 9728): https://www.speechrevolutions.com/.well-known/oauth-protected-resource
+There is one scope, `api` (full access).
 
 - Get a key in the console at https://console.speechrevolutions.com, or, as an agent with no human
   sign-up, buy one at the agent storefront https://agents.speechrevolutions.com (free $10 trial or
@@ -19,6 +25,13 @@ X-API-Key: stt_<64 hex characters>
 - The native `/api/v1/*` routes take `X-API-Key` only; `Authorization: Bearer` is **not** accepted there.
 - The compatibility routes also take their own client's header: `Authorization: Bearer` on the OpenAI-compatible `/v1/audio/transcriptions`, and `Authorization: Token` or `Bearer` on the Deepgram-compatible `/v1/listen`.
 - Set a `User-Agent`. A request with none is rejected at the edge (`403`) before it reaches the API on every route except five: `/api/v1/transcribe`, `/api/v1/stream`, `/v1/audio/transcriptions`, `/v1/listen` and `/v1/vapi`.
+
+## Test mode
+
+The test API at https://test-api.speechrevolutions.com has the same endpoints and response shapes,
+takes the public key `stt_test_example` (any key starting with `stt_test_`; live keys are refused)
+and costs nothing. It returns example transcripts and does not process your audio. Guide:
+https://docs.speechrevolutions.com/test-api/
 
 ## Getting a key
 

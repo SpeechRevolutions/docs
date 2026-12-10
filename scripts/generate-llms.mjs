@@ -196,6 +196,7 @@ const llms = [
   "- New accounts get $10 of free credit, about 111 hours of audio at the base rate. No card required",
   "- Generate an API key yourself in the console; it is usable immediately",
   "- Or, as an agent, buy a key yourself at https://agents.speechrevolutions.com (free $10 trial or prepaid credit)",
+  `- To build and test before you have an account: the test API at https://test-api.speechrevolutions.com takes the public key \`stt_test_example\` and has the same endpoints, but returns example transcripts and does not process your audio. Guide: ${SITE}/test-api/`,
   "- Pricing: batch $0.09 per audio hour, billed by the second; add-ons per audio hour only when requested (speaker diarization +$0.02, speaker identification +$0.02, keyterms +$0.02, summarization and chapters +$0.02, entity detection +$0.04, PII redaction +$0.04; profanity filter free); streaming $0.15 per session hour",
   "",
   "## Instructions for AI agents",

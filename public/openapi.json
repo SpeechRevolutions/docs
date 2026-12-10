@@ -20,6 +20,10 @@
     {
       "url": "https://api.speechrevolutions.com",
       "description": "Production"
+    },
+    {
+      "url": "https://test-api.speechrevolutions.com",
+      "description": "Test API: same endpoints, public key stt_test_example. Returns example transcripts; does not process your audio."
     }
   ],
   "externalDocs": {
