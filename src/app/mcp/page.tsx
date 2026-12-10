@@ -7,8 +7,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = docMeta({
   title: "MCP server",
   description:
-    "Let Claude, ChatGPT, or any MCP client transcribe audio, with speaker labels on request, using your Speech Revolutions API key.",
+    "Let Claude, ChatGPT, Cursor, or any MCP client transcribe audio, with speaker labels on request: connect the hosted server and sign in, or run it locally with an API key.",
 });
+
+const REMOTE = "https://mcp.speechrevolutions.com/mcp";
 
 export default function McpPage() {
   return (
@@ -16,15 +18,106 @@ export default function McpPage() {
       <h1>MCP server</h1>
       <p>
         The Model Context Protocol (MCP) lets an assistant call tools directly. The Speech
-        Revolutions MCP server exposes this API as five tools, so you can ask an assistant to
+        Revolutions MCP server exposes this API as tools, so you can ask an assistant to
         &ldquo;transcribe this recording and tell me who said what&rdquo; without writing code
         or copying job IDs.
       </p>
+      <p>There are two ways to run it:</p>
+      <ul>
+        <li>
+          <strong>Hosted</strong>, at <code>{REMOTE}</code>. Nothing to install: add the URL to
+          your client and sign in with your Speech Revolutions account. Best for Claude, ChatGPT
+          and other apps that connect to servers by URL.
+        </li>
+        <li>
+          <strong>Local</strong>, inside the JavaScript SDK. Your client starts it as a
+          subprocess with your API key. It can read files on your computer directly.
+        </li>
+      </ul>
+
+      <h2>Hosted server</h2>
       <p>
-        The server ships inside the JavaScript SDK. There is nothing separate to install.
+        Add <code>{REMOTE}</code> as a remote MCP server (Streamable HTTP). The first time
+        your client connects, it opens a Speech Revolutions sign-in page: pick the organization
+        to bill and click Allow. The client gets its own key for that organization, and you can
+        disconnect it any time under Settings &rarr; Connected apps in{" "}
+        <a href={SITE.consoleUrl}>the console</a>.
       </p>
 
-      <h2>Setup</h2>
+      <p>Claude Code:</p>
+      <CodeBlock language="bash" code={`claude mcp add --transport http speechrevolutions ${REMOTE}`} />
+
+      <p>Cursor, and other clients configured with JSON:</p>
+      <CodeBlock
+        language="json"
+        code={`{
+  "mcpServers": {
+    "speechrevolutions": {
+      "url": "${REMOTE}"
+    }
+  }
+}`}
+      />
+
+      <p>
+        In Claude and ChatGPT, add it as a custom connector with the same URL. A client that
+        cannot sign in can send an API key instead, as{" "}
+        <code>Authorization: Bearer stt_...</code>.
+      </p>
+
+      <h3>Hosted tools</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>transcribe_audio_url</code>
+            </td>
+            <td>
+              Transcribe a public audio or video URL and return the text. Waits up to five
+              minutes, then hands back the job ID.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>submit_transcription_job</code>
+            </td>
+            <td>Submit a URL and return a job ID at once, for long recordings and batches.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>create_upload_link</code>, <code>complete_upload</code>
+            </td>
+            <td>
+              For a file on your computer: the hosted server cannot read your disk, so it gives
+              you a one-time <code>curl</code> command to upload the file, then starts the job.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>check_job</code>, <code>get_transcript</code>, <code>list_jobs</code>
+            </td>
+            <td>Job status, the finished transcript, and recent jobs.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two prompts come with it: <code>meeting_notes</code> (summary, decisions and action
+        items with owners) and <code>quote_finder</code> (exact quotes on a topic, with who said
+        them and when).
+      </p>
+
+      <h2>Local server</h2>
+      <p>
+        The local server ships inside the JavaScript SDK. There is nothing separate to install.
+      </p>
+
+      <h3>Setup</h3>
       <p>
         Add this to your MCP client&apos;s configuration. In Claude Desktop that is{" "}
         <code>claude_desktop_config.json</code>; other clients use the same shape.
@@ -57,7 +150,7 @@ export default function McpPage() {
         SDK sends it.
       </Callout>
 
-      <h2>Tools</h2>
+      <h3>Local tools</h3>
       <table>
         <thead>
           <tr>
@@ -141,7 +234,9 @@ can just communicate competently.
 
       <h2>Troubleshooting</h2>
       <p>
-        If the server doesn&apos;t appear in your client, run it manually. It prints errors to
+        If the hosted server asks you to sign in again, its access was disconnected or has
+        expired; signing in issues a new one. If the local server doesn&apos;t appear in your
+        client, run it manually. It prints errors to
         stderr, which some clients hide:
       </p>
 
