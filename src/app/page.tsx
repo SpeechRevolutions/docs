@@ -68,7 +68,7 @@ export default function DocsHomePage() {
           <Link
             key={card.href}
             href={card.href}
-            className="flex min-w-0 flex-col rounded-lg border border-hairline/10 bg-surface-900 p-4 no-underline transition-colors hover:border-hairline/25 hover:no-underline"
+            className="raised flex min-w-0 flex-col rounded-xl border border-hairline/10 bg-surface-850 p-4 no-underline transition duration-200 hover:-translate-y-px hover:border-brand-500/30 hover:no-underline"
           >
             <p className="!mt-0 text-[15px] font-medium text-fg">{card.title}</p>
             <p className="!mt-1 flex-1 text-sm !leading-6 text-zinc-400">{card.body}</p>

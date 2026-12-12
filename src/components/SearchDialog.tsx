@@ -187,7 +187,7 @@ export function SearchDialog() {
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             onClick={close}
           />
-          <div className="absolute inset-x-0 top-[10vh] mx-auto w-[min(40rem,92vw)] overflow-hidden rounded-xl border border-hairline/10 bg-surface-900 shadow-2xl">
+          <div className="absolute inset-x-0 top-[10vh] mx-auto w-[min(40rem,92vw)] overflow-hidden rounded-xl border border-hairline/10 bg-surface-900 raised-lg">
             <div className="flex items-center gap-3 border-b border-hairline/10 px-4">
               <Search className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden />
               <input

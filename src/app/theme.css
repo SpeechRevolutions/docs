@@ -9,9 +9,10 @@
  * they make one. ThemeScript resolves it onto <html data-theme> before first paint, so
  * nothing here depends on prefers-color-scheme directly.
  *
- * Direction (2026-09-25): formal and restrained. Near-black ink on warm off-white, neutral
- * black rather than navy for dark, and one blue accent. The purple→cyan gradient belongs to
- * the logo mark and nowhere else.
+ * Direction (2026-12-12, after the designer-made HypeScribe onboarding): one hue. Every
+ * neutral, shadow and glow is tinted toward the brand blue, so greys, surfaces and the
+ * accent read as one family instead of warm greys next to a cool blue. Gradients are
+ * tonal (blue to deeper blue), never multi-hue; the purple→cyan ramp stays in the logo.
  */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -69,7 +70,7 @@
   --color-brand-link: var(--c-brand-link);
 
   /* Neutral ramp, mirrored for light so hierarchy holds: 100 strongest text, 400/500 muted,
-     700 faintest. Light uses warm greys to sit on the warm page. */
+     700 faintest. Both themes use cool slate greys, tinted toward the brand blue. */
   --color-zinc-50: var(--c-zinc-50);
   --color-zinc-100: var(--c-zinc-100);
   --color-zinc-200: var(--c-zinc-200);
@@ -97,19 +98,19 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --c-page: #0a0a0b;
-  --c-header: #0a0a0b;
+  --c-page: #0b0d12;
+  --c-header: #0b0d12;
 
-  --c-surface-950: #0a0a0b;
-  --c-surface-900: #111113;
-  --c-surface-850: #161618;
-  --c-surface-800: #1c1c1f;
-  --c-surface-700: #27272a;
-  --c-surface-600: #3f3f46;
+  --c-surface-950: #0b0d12;
+  --c-surface-900: #10131a;
+  --c-surface-850: #151922;
+  --c-surface-800: #1b202b;
+  --c-surface-700: #262c3a;
+  --c-surface-600: #3a4254;
 
-  --c-fg: #fafafa;
+  --c-fg: #f5f7fb;
   --c-hairline: #ffffff;
-  --c-tooltip: #1c1c1f;
+  --c-tooltip: #1b202b;
   --c-dot: rgb(255 255 255 / 0.08);
 
   --c-brand-200: #bfdbfe;
@@ -117,27 +118,33 @@
   --c-brand-400: #60a5fa;
   --c-brand-link: #60a5fa;
 
-  --c-zinc-50: #fafafa;
-  --c-zinc-100: #f4f4f5;
-  --c-zinc-200: #e4e4e7;
-  --c-zinc-300: #d4d4d8;
-  --c-zinc-400: #a1a1aa;
-  --c-zinc-500: #7c7c86;
-  --c-zinc-600: #52525b;
-  --c-zinc-700: #3f3f46;
-  --c-zinc-800: #27272a;
-  --c-zinc-900: #18181b;
-  --c-zinc-950: #09090b;
+  --c-zinc-50: #f8fafc;
+  --c-zinc-100: #f1f5f9;
+  --c-zinc-200: #e2e8f0;
+  --c-zinc-300: #cbd5e1;
+  --c-zinc-400: #a3aec0;
+  --c-zinc-500: #7d889b;
+  --c-zinc-600: #525c6e;
+  --c-zinc-700: #3a4254;
+  --c-zinc-800: #262c3a;
+  --c-zinc-900: #171b24;
+  --c-zinc-950: #0b0d12;
 
   /* Primary CTA: the page's own ink, inverted. */
-  --c-cta-bg: #fafafa;
-  --c-cta-fg: #0a0a0b;
-  --c-cta-hover: #e4e4e7;
+  --c-cta-bg: #f5f7fb;
+  --c-cta-fg: #0b0d12;
+  --c-cta-hover: #dfe6f0;
 
-  --c-code-bg: #111113;
-  --c-code-fg: #e4e4e7;
-  /* 5.6:1 on code-bg; #71717a was 3.9, under the 4.5 body-text minimum. */
-  --c-code-comment: #8b8b93;
+  /* Shadows and glows carry the hue too (raised, glow-field). */
+  --c-shadow: 2 6 23;
+  --c-glow-1: rgb(37 99 235 / 0.22);
+  --c-glow-2: rgb(96 165 250 / 0.12);
+  --c-grid: rgb(255 255 255 / 0.045);
+
+  --c-code-bg: #10131a;
+  --c-code-fg: #e2e8f0;
+  /* 5.6:1 on code-bg. */
+  --c-code-comment: #8b95a7;
   --c-code-keyword: #f0abfc;
   --c-code-string: #86efac;
   --c-code-number: #fdba74;
@@ -148,46 +155,51 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --c-page: #fbfaf8;
-  --c-header: #fbfaf8;
+  --c-page: #f7f9fc;
+  --c-header: #f7f9fc;
 
-  --c-surface-950: #fbfaf8;
+  --c-surface-950: #f7f9fc;
   --c-surface-900: #ffffff;
   --c-surface-850: #ffffff;
-  --c-surface-800: #f5f4f1;
-  --c-surface-700: #edece8;
-  --c-surface-600: #e0ded8;
+  --c-surface-800: #f1f4f9;
+  --c-surface-700: #e6ebf2;
+  --c-surface-600: #d5dce7;
 
-  --c-fg: #141413;
-  --c-hairline: #141413;
+  --c-fg: #101828;
+  --c-hairline: #101828;
   --c-tooltip: #ffffff;
-  --c-dot: rgb(20 20 19 / 0.08);
+  --c-dot: rgb(16 24 40 / 0.08);
 
   --c-brand-200: #1e3a8a;
   --c-brand-300: #1e40af;
   --c-brand-400: #1d4ed8;
   --c-brand-link: #1d4ed8;
 
-  --c-zinc-50: #0c0a09;
-  --c-zinc-100: #1c1917;
-  --c-zinc-200: #292524;
-  --c-zinc-300: #44403c;
-  --c-zinc-400: #57534e;
-  --c-zinc-500: #6f6a64;
-  --c-zinc-600: #a8a29e;
-  --c-zinc-700: #d6d3d1;
-  --c-zinc-800: #e7e5e4;
-  --c-zinc-900: #f5f5f4;
-  --c-zinc-950: #fafaf9;
+  --c-zinc-50: #0b1220;
+  --c-zinc-100: #101828;
+  --c-zinc-200: #1d2939;
+  --c-zinc-300: #344054;
+  --c-zinc-400: #3d4a5c;
+  --c-zinc-500: #5f6b7c;
+  --c-zinc-600: #98a1ae;
+  --c-zinc-700: #cfd6e0;
+  --c-zinc-800: #e4e9f0;
+  --c-zinc-900: #f2f5f9;
+  --c-zinc-950: #f8fafc;
 
-  --c-cta-bg: #141413;
-  --c-cta-fg: #fbfaf8;
-  --c-cta-hover: #2e2d2a;
+  --c-cta-bg: #101828;
+  --c-cta-fg: #f7f9fc;
+  --c-cta-hover: #1d2939;
 
-  --c-code-bg: #f5f4f1;
-  --c-code-fg: #1c1917;
-  /* 5.3:1 on code-bg; #78716c was 4.4. */
-  --c-code-comment: #6b645f;
+  --c-shadow: 31 68 105;
+  --c-glow-1: rgb(59 130 246 / 0.16);
+  --c-glow-2: rgb(108 198 255 / 0.18);
+  --c-grid: rgb(16 24 40 / 0.05);
+
+  --c-code-bg: #f2f5f9;
+  --c-code-fg: #1d2939;
+  /* 5.2:1 on code-bg. */
+  --c-code-comment: #5f6b7c;
   --c-code-keyword: #9d174d;
   --c-code-string: #166534;
   --c-code-number: #b45309;
@@ -243,28 +255,58 @@
     @apply font-mono text-xs font-medium tracking-[0.08em] text-brand-link uppercase;
   }
 
-  /* Solid accent fill — primary actions inside the product (forms, dialogs). */
+  /* Accent fill — primary actions inside the product (forms, dialogs). A tonal gradient,
+     one hue light to deep, with a hairline highlight on top so it reads as a lit surface. */
   .btn-brand-primary {
     font-weight: 500;
     color: white;
     background-color: var(--color-brand-600);
-    transition: background-color 150ms ease;
+    background-image: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 1px 2px rgb(var(--c-shadow) / 0.25),
+      0 4px 12px -4px rgb(37 99 235 / 0.45);
+    transition:
+      filter 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
   }
 
   .btn-brand-primary:hover {
-    background-color: var(--color-brand-700);
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 1px 2px rgb(var(--c-shadow) / 0.25),
+      0 6px 16px -4px rgb(37 99 235 / 0.55);
   }
 
-  /* Primary marketing CTA: the page's ink, inverted. Black on light, white on dark. */
+  .btn-brand-primary:active {
+    transform: translateY(0.5px);
+    filter: brightness(0.97);
+  }
+
+  /* Primary marketing CTA: the same lit blue as the product's primary action, so the site,
+     the console and onboarding ask for the next step in one voice. */
   .btn-brand-signup {
     font-weight: 500;
-    color: var(--c-cta-fg);
-    background-color: var(--c-cta-bg);
-    transition: background-color 150ms ease;
+    color: white;
+    background-color: var(--color-brand-600);
+    background-image: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 1px 2px rgb(var(--c-shadow) / 0.25),
+      0 4px 12px -4px rgb(37 99 235 / 0.45);
+    transition:
+      filter 150ms ease,
+      box-shadow 150ms ease;
   }
 
   .btn-brand-signup:hover {
-    background-color: var(--c-cta-hover);
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 1px 2px rgb(var(--c-shadow) / 0.25),
+      0 6px 16px -4px rgb(37 99 235 / 0.55);
   }
 
   /* Secondary CTA: hairline border on the page. */
@@ -288,5 +330,129 @@
   .btn-brand-outline:focus-visible {
     outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;
+  }
+
+  /* Raised surface: cards, panels, menus. The shadow is tinted with the page's hue, never
+     plain black, so depth reads as part of the palette. */
+  .raised {
+    box-shadow:
+      0 1px 2px rgb(var(--c-shadow) / 0.06),
+      0 8px 24px -12px rgb(var(--c-shadow) / 0.16);
+  }
+
+  :where([data-theme="dark"]) .raised {
+    box-shadow:
+      0 1px 2px rgb(var(--c-shadow) / 0.5),
+      0 12px 32px -16px rgb(var(--c-shadow) / 0.8);
+  }
+
+  /* Floating surface: menus, popovers, dialogs. */
+  .raised-lg {
+    box-shadow:
+      0 2px 6px rgb(var(--c-shadow) / 0.08),
+      0 24px 48px -16px rgb(var(--c-shadow) / 0.28);
+  }
+
+  :where([data-theme="dark"]) .raised-lg {
+    box-shadow:
+      0 2px 6px rgb(var(--c-shadow) / 0.6),
+      0 24px 56px -16px rgb(var(--c-shadow) / 0.9);
+  }
+
+  /* A lit backdrop for a hero or a first-run moment: two slow, breathing blue glows under a
+     faint grid that fades out toward the edges. Put it on a `relative isolate` parent. */
+  .glow-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .glow-field::before,
+  .glow-field::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    animation: glow-breathe 10s ease-in-out infinite;
+  }
+
+  .glow-field::before {
+    width: 46rem;
+    height: 26rem;
+    left: 50%;
+    top: -12rem;
+    translate: -60% 0;
+    background: radial-gradient(closest-side, var(--c-glow-1), transparent);
+  }
+
+  .glow-field::after {
+    width: 34rem;
+    height: 22rem;
+    left: 50%;
+    top: -6rem;
+    translate: 5% 0;
+    background: radial-gradient(closest-side, var(--c-glow-2), transparent);
+    animation-duration: 13s;
+    animation-delay: -4s;
+  }
+
+  .glow-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--c-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  /* Entrance: content rises into place. Stagger siblings with style={{ "--i": n }}. */
+  .rise-in {
+    animation: rise-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  /* Scroll reveal: rises in as it enters the viewport. Pure CSS (scroll-driven animation), so
+     scrolling stays native; browsers without view() timelines simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .glow-field::before,
+    .glow-field::after,
+    .rise-in {
+      animation: none;
+    }
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

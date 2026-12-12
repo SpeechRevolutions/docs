@@ -92,7 +92,7 @@ export function PageActions() {
       {open ? (
         <div
           role="menu"
-          className="absolute top-full right-0 z-20 mt-1.5 w-64 rounded-lg border border-hairline/10 bg-surface-850 p-1.5 shadow-xl"
+          className="absolute top-full right-0 z-20 mt-1.5 w-64 rounded-lg border border-hairline/10 bg-surface-850 p-1.5 raised-lg"
         >
           <button type="button" role="menuitem" onClick={copyPage} className={item}>
             <Copy className="h-4 w-4 shrink-0 text-zinc-500" />

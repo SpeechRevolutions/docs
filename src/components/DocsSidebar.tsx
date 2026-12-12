@@ -99,7 +99,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                         className={cn(
                           "flex items-center gap-2.5 rounded-md px-3 py-1 text-[15px] leading-6 transition-colors",
                           active
-                            ? "bg-hairline/[0.06] font-medium text-fg"
+                            ? "bg-brand-500/10 font-medium text-fg"
                             : "text-zinc-400 hover:bg-hairline/5 hover:text-zinc-200",
                         )}
                       >
