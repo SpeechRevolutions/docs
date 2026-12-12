@@ -1079,7 +1079,7 @@ Console.WriteLine(result.Text);`,
       </Callout>
       <p>
         An unsupported code is rejected with HTTP <code>422</code> and a message naming
-        the bad value. The supported codes are Whisper&apos;s 99-language set:
+        the bad value. The supported codes (99 languages):
       </p>
       <p>
         <code>af</code>{" "}
