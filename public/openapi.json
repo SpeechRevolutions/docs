@@ -23,7 +23,7 @@
     },
     {
       "url": "https://test-api.speechrevolutions.com",
-      "description": "Test API: same endpoints, public key stt_test_example. Returns example transcripts; does not process your audio."
+      "description": "Sandbox (test mode): same endpoints, public key stt_test_example, nothing billed. Returns example transcripts; does not process your audio."
     }
   ],
   "externalDocs": {

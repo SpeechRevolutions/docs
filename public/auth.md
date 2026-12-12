@@ -26,7 +26,7 @@ There is one scope, `api` (full access).
 - The compatibility routes also take their own client's header: `Authorization: Bearer` on the OpenAI-compatible `/v1/audio/transcriptions`, and `Authorization: Token` or `Bearer` on the Deepgram-compatible `/v1/listen`.
 - Set a `User-Agent`. A request with none is rejected at the edge (`403`) before it reaches the API on every route except five: `/api/v1/transcribe`, `/api/v1/stream`, `/v1/audio/transcriptions`, `/v1/listen` and `/v1/vapi`.
 
-## Test mode
+## Sandbox (test mode)
 
 The test API at https://test-api.speechrevolutions.com has the same endpoints and response shapes,
 takes the public key `stt_test_example` (any key starting with `stt_test_`; live keys are refused)
