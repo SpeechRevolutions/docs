@@ -6,10 +6,11 @@ description, including the security scheme, is at https://docs.speechrevolutions
 
 ## Scheme
 
-API key in a header:
+API key in a header, either form:
 
 ```
 X-API-Key: stt_<64 hex characters>
+Authorization: Bearer stt_<64 hex characters>
 ```
 
 A static key from the console, or one issued by OAuth 2.1 (authorization code + PKCE, the console
@@ -22,7 +23,7 @@ There is one scope, `api` (full access).
   sign-up, buy one at the agent storefront https://agents.speechrevolutions.com (free $10 trial or
   prepaid credit; buying steps at https://agents.speechrevolutions.com/llms-full.txt?src=auth-md).
 - Send it on every request, including the streaming endpoints.
-- The native `/api/v1/*` routes take `X-API-Key` only; `Authorization: Bearer` is **not** accepted there.
+- Every `/api/v1/*` route takes `X-API-Key` or `Authorization: Bearer <key>`. A 401 carries `WWW-Authenticate: Bearer resource_metadata="…"` pointing at the protected-resource metadata.
 - The compatibility routes also take their own client's header: `Authorization: Bearer` on the OpenAI-compatible `/v1/audio/transcriptions`, and `Authorization: Token` or `Bearer` on the Deepgram-compatible `/v1/listen`.
 - Set a `User-Agent`. A request with none is rejected at the edge (`403`) before it reaches the API on every route except five: `/api/v1/transcribe`, `/api/v1/stream`, `/v1/audio/transcriptions`, `/v1/listen` and `/v1/vapi`.
 
@@ -55,10 +56,9 @@ within an hour at the latest, and usually immediately.
 
 ## Failure modes
 
-- `401` — missing, malformed or revoked key.
+- `401` — missing, malformed or revoked key, with a `WWW-Authenticate` header.
 - `402` — the key is valid but the account has no credit. Reads and cancellations still work.
-- `422` — the `X-API-Key` header is absent entirely; the response names the missing field.
-- `429` — over the per-key rate limit for that endpoint; retry with backoff.
+- `429` — over the per-key rate limit for that endpoint; wait `Retry-After` seconds. Rate-limited routes report their limit on every response (`RateLimit-Policy`, `RateLimit`, `X-RateLimit-Limit/Remaining/Reset`).
 - `403` with an HTML body — refused at the edge before the key was read. It does not mean the
   key is bad. Causes: more than 2,000 requests in 5 minutes from one IP address (all keys and
   endpoints together; wait a few minutes and slow down), a missing `User-Agent` (on any route other than the five above), or a

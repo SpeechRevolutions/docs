@@ -19,7 +19,7 @@ export default function ApiOverviewPage() {
         Base URL: <code>{SITE.apiBase}</code>
       </p>
       <p>
-        Auth: <code>X-API-Key: &lt;key&gt;</code>
+        Auth: <code>X-API-Key: &lt;key&gt;</code> or <code>Authorization: Bearer &lt;key&gt;</code>
       </p>
       <p>
         Every public endpoint is also described in an{" "}
@@ -73,10 +73,11 @@ export default function ApiOverviewPage() {
 
       <h2>Rate limits</h2>
       <p>
-        Limits apply per API key, per endpoint, over a rolling minute. Going over
-        returns <code>429</code>. The official SDKs back off and retry
-        automatically. If you call the API directly, retry with exponential
-        backoff.
+        Limits apply per API key, per endpoint, per minute. Every response from a
+        rate-limited route carries <code>RateLimit-Policy</code> and <code>RateLimit</code>{" "}
+        (IETF draft) plus <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>{" "}
+        and <code>X-RateLimit-Reset</code>. Going over returns <code>429</code> with{" "}
+        <code>Retry-After</code>. The official SDKs back off and retry automatically.
       </p>
       <p>
         Separately, the edge allows 2,000 requests per 5 minutes from one IP address, across
@@ -155,7 +156,7 @@ export default function ApiOverviewPage() {
               <td>
                 <code>401</code>
               </td>
-              <td>Unknown, malformed or revoked API key. (A request with no <code>X-API-Key</code> header at all gets <code>422</code>.)</td>
+              <td>Missing, unknown, malformed or revoked API key. The <code>WWW-Authenticate</code> header points at the OAuth metadata.</td>
               <td>
                 Check the <code>X-API-Key</code> header. Also send a{" "}
                 <code>User-Agent</code> header: without one most routes answer{" "}

@@ -33,6 +33,9 @@
   "security": [
     {
       "ApiKeyAuth": []
+    },
+    {
+      "BearerAuth": []
     }
   ],
   "tags": [
@@ -84,6 +87,23 @@
                   "$ref": "#/components/schemas/ListJobsResponse"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
             }
           },
           "400": {
@@ -93,7 +113,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimited"
+            "$ref": "#/components/responses/RouteRateLimited"
           }
         }
       }
@@ -120,6 +140,23 @@
                   "$ref": "#/components/schemas/GetJobResponse"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
             }
           },
           "401": {
@@ -129,7 +166,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimited"
+            "$ref": "#/components/responses/RouteRateLimited"
           }
         }
       },
@@ -166,6 +203,23 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
             }
           },
           "401": {
@@ -173,6 +227,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RouteRateLimited"
           },
           "503": {
             "description": "Deletion is temporarily unavailable; retry later."
@@ -203,6 +260,23 @@
                 },
                 "example": "id: 1791179526032-0\nevent: progress\ndata: {\"completed\": 1, \"total\": 7, \"step\": \"preprocess\"}\n\nid: 1791179533242-0\nevent: progress\ndata: {\"completed\": 2, \"total\": 7, \"step\": \"chunk:0\"}\n\nid: 1791179547620-0\nevent: progress\ndata: {\"completed\": 7, \"total\": 7, \"step\": \"aggregation\"}\n\nid: 1791179547725-0\nevent: completed\ndata: {\"download_url\": \"https://...\"}\n\n"
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
             }
           },
           "401": {
@@ -212,7 +286,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimited"
+            "$ref": "#/components/responses/RouteRateLimited"
           },
           "503": {
             "description": "The stream pool is saturated. Retry, or poll the job instead.",
@@ -247,7 +321,24 @@
         },
         "responses": {
           "200": {
-            "$ref": "#/components/responses/Status"
+            "$ref": "#/components/responses/Status",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -259,7 +350,7 @@
             "$ref": "#/components/responses/ValidationError"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimited"
+            "$ref": "#/components/responses/RouteRateLimited"
           }
         }
       }
@@ -291,6 +382,23 @@
                   "$ref": "#/components/schemas/CheckFailedJobsResponse"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
             }
           },
           "401": {
@@ -300,7 +408,7 @@
             "$ref": "#/components/responses/ValidationError"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimited"
+            "$ref": "#/components/responses/RouteRateLimited"
           }
         }
       }
@@ -532,6 +640,9 @@
                   "type": "string",
                   "format": "uuid"
                 }
+              },
+              "Location": {
+                "$ref": "#/components/headers/Location"
               }
             },
             "content": {
@@ -568,7 +679,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-API-Key",
-        "description": "An API key from the console, of the form `stt_` followed by 64 hex characters. Send it on every request. There is no OAuth flow and there are no scopes: a key has the full permissions of its account. Keep it on your server and never send it to a browser."
+        "description": "An API key from the console, of the form `stt_` followed by 64 hex characters. Send it on every request, in this header or as `Authorization: Bearer <key>`. A key has the full permissions of its account and no scopes. MCP clients get one by signing in with OAuth (the hosted MCP server). Keep it on your server and never send it to a browser."
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The same API key as a bearer token: `Authorization: Bearer stt_...`."
       }
     },
     "parameters": {
@@ -613,6 +729,11 @@
             "example": {
               "detail": "Unauthorized"
             }
+          }
+        },
+        "headers": {
+          "WWW-Authenticate": {
+            "$ref": "#/components/headers/WWW-Authenticate"
           }
         }
       },
@@ -676,6 +797,36 @@
             "schema": {
               "$ref": "#/components/schemas/Error"
             }
+          }
+        }
+      },
+      "RouteRateLimited": {
+        "description": "Over this route's per-key limit. Wait `Retry-After` seconds and retry; the official SDKs do this for you.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimit-Policy"
+          },
+          "RateLimit": {
+            "$ref": "#/components/headers/RateLimit"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
           }
         }
       }
@@ -883,6 +1034,58 @@
               }
             }
           }
+        }
+      }
+    },
+    "headers": {
+      "WWW-Authenticate": {
+        "description": "On every 401: `Bearer resource_metadata=\"...\"`, pointing at the OAuth protected-resource metadata (RFC 9728).",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "RateLimit-Policy": {
+        "description": "The route's per-key limit (IETF draft): `\"key\";q=<requests>;w=<window seconds>`.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "\"key\";q=120;w=60"
+      },
+      "RateLimit": {
+        "description": "What is left in the current window (IETF draft): `\"key\";r=<remaining>;t=<seconds until reset>`.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "\"key\";r=118;t=60"
+      },
+      "X-RateLimit-Limit": {
+        "description": "Requests allowed per window on this route.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "X-RateLimit-Remaining": {
+        "description": "Requests left in the current window.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "X-RateLimit-Reset": {
+        "description": "When the window resets, as a Unix time in seconds.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Retry-After": {
+        "description": "Seconds to wait before retrying.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Location": {
+        "description": "The created job's status route, `/api/v1/jobs/{job_id}`.",
+        "schema": {
+          "type": "string"
         }
       }
     }
