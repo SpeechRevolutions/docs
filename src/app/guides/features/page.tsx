@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Features & formats",
+  title: "Features, add-ons and output formats",
   description:
-    "Transcription options, output formats and add-on pricing: the base rate covers timestamps, punctuation, language detection and every output format; diarization, keyterms, summaries and chapters, the profanity filter, speaker identification, PII redaction and entity detection are per-hour add-ons.",
+    "What the base rate includes (timestamps, punctuation, language detection, every output format) and the per-hour add-ons, from speaker labels to PII redaction.",
 });
 
 export default function FeaturesPage() {

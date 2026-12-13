@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "JavaScript SDK",
+  title: "JavaScript and TypeScript speech-to-text SDK",
   description:
-    "The official JavaScript and TypeScript client for the Speech Revolutions STT API. Promise-based, and runs on Node 18+ using native fetch.",
+    "The official JavaScript and TypeScript SDK for the Speech Revolutions speech-to-text API, with a CLI. Runs on Node 18+ with native fetch.",
 });
 
 export default function JsSdkPage() {

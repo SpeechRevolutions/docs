@@ -9,7 +9,7 @@ export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
   title: { absolute: "Migrating from ElevenLabs to Speech Revolutions" },
   description:
-    "Move an ElevenLabs Scribe integration to Speech Revolutions: xi-api-key auth, multipart vs presigned upload, the spacing-token quirk, diarization, and timestamps.",
+    "Move an ElevenLabs Scribe integration to Speech Revolutions: auth, multipart vs presigned upload, the spacing-token quirk, diarization and timestamps.",
 });
 
 export default function MigrateElevenLabsPage() {

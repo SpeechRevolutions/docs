@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Switching STT APIs in under 30 minutes",
+  title: "How to switch speech-to-text APIs safely",
   description:
-    "A provider-agnostic playbook for switching speech-to-text APIs: put transcription behind an interface, compare on your own audio, and roll out gradually with a fallback.",
+    "A provider-agnostic playbook for switching speech-to-text APIs: put transcription behind an interface, compare on your own audio, roll out with a fallback.",
 });
 
 export default function MigrationPlaybookPage() {

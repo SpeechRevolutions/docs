@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Output formats & subtitles",
+  title: "Output formats: JSON, TXT, SRT, VTT, DOCX, PDF",
   description:
     "The six Speech Revolutions output_type values — txt, json, srt, vtt, docx, pdf — the JSON schema, and generating subtitles and documents.",
 });

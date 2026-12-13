@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Benchmarks & methodology",
+  title: "Speech-to-text benchmarks and methodology",
   description:
-    "Zephyr benchmark results and methodology: diarization error rate, English word error rate, word timestamps, language switching and streaming latency on public datasets, with run dates, model versions and instructions to run the suite yourself.",
+    "Zephyr's diarization error rate, word error rate, timestamps, language switching and streaming latency on public datasets, with run dates and the harness.",
 });
 
 /*

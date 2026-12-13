@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "LiveKit Agents",
+  title: "LiveKit Agents real-time speech-to-text",
   description:
     "Use Speech Revolutions real-time speech-to-text in a LiveKit voice agent, through LiveKit's Deepgram plugin pointed at our Deepgram-compatible endpoint.",
 });

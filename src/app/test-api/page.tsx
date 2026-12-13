@@ -6,7 +6,7 @@ import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = docMeta({
-  title: "Test API",
+  title: "Test API: build without an account",
   description:
     "Build and test an integration without an account: the same endpoints as production, a public test key, and example transcripts. It does not process your audio.",
 });

@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Real-time streaming",
+  title: "Real-time speech-to-text over WebSocket",
   description:
-    "Live speech-to-text over WebSocket: partials as people speak, finals about a second after each utterance, turn events, language detection and automatic resume after a dropped connection.",
+    "Live speech-to-text over WebSocket: partial results as people speak, finals about a second after each utterance, turn events and automatic resume.",
 });
 
 export default function StreamingPage() {

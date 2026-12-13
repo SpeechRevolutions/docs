@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = docMeta({
   title: "Deepgram-compatible streaming",
   description:
-    "wss://api.speechrevolutions.com/v1/listen speaks Deepgram's live-streaming protocol: the clients tested against it, the setting each one needs, and what is not supported yet.",
+    "wss://api.speechrevolutions.com/v1/listen speaks Deepgram's live-streaming protocol: which clients work against it and the one setting each needs.",
 });
 
 // Each row was run against production on 2026-12-05/06: the client connected, authenticated and

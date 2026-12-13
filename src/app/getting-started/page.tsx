@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Quickstart",
+  title: "Speech-to-text API quickstart",
   description:
-    "Get an API key, install an SDK (or use cURL), and transcribe a file.",
+    "Get an API key, install the Python, JavaScript, Go or C# SDK (or use cURL), and transcribe your first audio file with word timestamps in minutes.",
 });
 
 /**

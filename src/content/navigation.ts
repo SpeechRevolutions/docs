@@ -137,7 +137,8 @@ export const NAV: NavSection[] = [
   },
 ];
 
-export type Hub = { path: string; title: string; description: string };
+/** `metaTitle`: the search-result title, when the short page heading would say too little there. */
+export type Hub = { path: string; title: string; metaTitle?: string; description: string };
 
 /**
  * Index pages for the URL folders. Crawlers trim a URL back to its folder (Google reported
@@ -148,6 +149,7 @@ export const HUBS: Hub[] = [
   {
     path: "/guides",
     title: "Guides",
+    metaTitle: "Speech-to-text API guides",
     description:
       "How-to guides for the Speech Revolutions API: the terminal, live progress, webhooks, timestamps, speaker diarization and output formats.",
   },
@@ -160,32 +162,37 @@ export const HUBS: Hub[] = [
   {
     path: "/api-reference/endpoints",
     title: "Endpoints",
+    metaTitle: "Speech-to-text API endpoints",
     description:
-      "Every Speech Revolutions API endpoint, with its parameters, responses and request samples.",
+      "Every Speech Revolutions API endpoint, with its parameters, responses, rate limits and request samples in cURL, Python and JavaScript, from the OpenAPI spec.",
   },
   {
     path: "/sdks",
     title: "SDKs",
+    metaTitle: "Speech-to-text SDKs for Python, JavaScript, Go and C#",
     description:
-      "Official Speech Revolutions clients for Python, JavaScript, Go and C#.",
+      "Official Speech Revolutions SDKs for Python, JavaScript, Go and C#: install one, set your API key, and transcribe files up to 10 GB with speaker labels.",
   },
   {
     path: "/migrate",
     title: "Migrate",
+    metaTitle: "Migrate to Speech Revolutions",
     description:
       "Move to Speech Revolutions from Deepgram, AssemblyAI, the OpenAI Whisper API, ElevenLabs or self-hosted Whisper.",
   },
   {
     path: "/tutorials",
     title: "Tutorials",
+    metaTitle: "Speech-to-text tutorials",
     description:
       "End-to-end builds with the Speech Revolutions API: a meeting transcription app, batch jobs and subtitles.",
   },
   {
     path: "/integrations",
     title: "Integrations",
+    metaTitle: "Speech-to-text integrations",
     description:
-      "Use Speech Revolutions with Next.js, FastAPI, Django, Amazon S3 and Supabase.",
+      "Use the Speech Revolutions speech-to-text API with Next.js, FastAPI, Django, Amazon S3, Supabase, and voice agents on Vapi, LiveKit and Pipecat.",
   },
 ];
 

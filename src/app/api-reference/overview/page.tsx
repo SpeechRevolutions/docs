@@ -6,9 +6,9 @@ import Link from "next/link";
 import { ENDPOINTS, TAGS } from "@/lib/openapi";
 
 export const metadata: Metadata = docMeta({
-  title: "API overview",
+  title: "Speech-to-text API overview",
   description:
-    "Base URL, authentication, file-size limits, per-endpoint rate limits, supported audio formats and every error code for the Speech Revolutions speech-to-text API.",
+    "Base URL, authentication, file-size limits, rate limits, supported audio formats and every error code for the Speech Revolutions speech-to-text API.",
 });
 
 export default function ApiOverviewPage() {

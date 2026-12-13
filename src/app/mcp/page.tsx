@@ -5,9 +5,9 @@ import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = docMeta({
-  title: "MCP server",
+  title: "MCP server for speech-to-text",
   description:
-    "Let Claude, ChatGPT, Cursor, or any MCP client transcribe audio, with speaker labels on request: connect the hosted server and sign in, or run it locally with an API key.",
+    "Let Claude, ChatGPT, Cursor or any MCP client transcribe audio with speaker labels: connect the hosted server and sign in, or run it locally with a key.",
 });
 
 const REMOTE = "https://mcp.speechrevolutions.com/mcp";

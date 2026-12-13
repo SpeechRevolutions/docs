@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = docMeta({
   title: "Jobs API",
   description:
-    "Retrieve a job by ID, list recent jobs, follow a job to completion, or cancel one.",
+    "Retrieve a transcription job by ID, list recent jobs, follow a job to completion with server-sent events, or cancel one, with request samples.",
 });
 
 export default function JobsApiPage() {

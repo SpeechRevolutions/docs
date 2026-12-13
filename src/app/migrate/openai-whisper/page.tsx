@@ -10,7 +10,7 @@ export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
   title: { absolute: "Migrating from the OpenAI Whisper API to Speech Revolutions" },
   description:
-    "Move an OpenAI /v1/audio/transcriptions integration to Speech Revolutions: auth, multipart vs presigned upload, the 25 MB limit, and getting word timestamps + diarization in one call.",
+    "Move an OpenAI /v1/audio/transcriptions integration to Speech Revolutions: auth, uploads past the 25 MB limit, and word timestamps with diarization.",
 });
 
 export default function MigrateOpenAIWhisperPage() {

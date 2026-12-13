@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Generate subtitles automatically",
+  title: "Generate SRT and VTT subtitles from audio",
   description:
-    "Set output_type to \"srt\" or \"vtt\" to get a finished, time-cued subtitle file instead of plain text.",
+    "Set output_type to \"srt\" or \"vtt\" to get a finished, time-cued subtitle file from audio or video instead of plain text, with an optional speaker per cue.",
 });
 
 export default function SubtitlesTutorialPage() {

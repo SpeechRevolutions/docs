@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
   title: "Uploading files",
-  description: `Pass a file path or a URL to an SDK and it uploads the audio for you, up to ${LIMITS.sdkUploadMax} per file.`,
+  description: "Pass a file path or a URL to an SDK and it uploads the audio for you, up to 10 GB per file, or run the three-step upload flow yourself with cURL.",
 });
 
 /*

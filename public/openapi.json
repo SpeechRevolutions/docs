@@ -556,7 +556,7 @@
           "Jobs"
         ],
         "summary": "Cancel a job",
-        "description": "Rate limit: 30 requests per minute.",
+        "description": "Stop a job that has not finished processing; only the part not yet processed is cancelled, and the job ends with a failed event whose reason is cancelled_by_user.\n\nRate limit: 30 requests per minute.",
         "requestBody": {
           "required": true,
           "content": {

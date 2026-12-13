@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Python SDK",
+  title: "Python speech-to-text SDK",
   description:
-    "The official Python client for the Speech Revolutions STT API, with a synchronous SpeechRevolutions client and an asyncio AsyncSpeechRevolutions client.",
+    "Install the official Python SDK for the Speech Revolutions speech-to-text API: sync and asyncio clients, file uploads, speaker labels and live progress.",
 });
 
 export default function PythonSdkPage() {

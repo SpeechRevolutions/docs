@@ -6,9 +6,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
-  title: { absolute: "Using Speech Revolutions with Django" },
+  title: { absolute: "Django speech-to-text with Speech Revolutions" },
   description:
-    "Integrate Speech Revolutions into a Django app: a view that submits a file for transcription, a model that stores each job's status and progress, and a webhook view that verifies the signature and records the result.",
+    "Add transcription to a Django app: a view that submits a file, a model that tracks each job's progress, and a webhook view that verifies the signature.",
 });
 
 export default function DjangoIntegrationPage() {

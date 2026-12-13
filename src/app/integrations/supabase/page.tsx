@@ -7,9 +7,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
-  title: { absolute: "Using Speech Revolutions with Supabase" },
+  title: { absolute: "Transcribe audio in Supabase with Speech Revolutions" },
   description:
-    "Transcribe audio in Supabase Storage without downloading it: create a signed URL, pass it to Speech Revolutions, write the transcript to a Postgres table, and stream progress over Realtime.",
+    "Transcribe audio in Supabase Storage without downloading it: pass a signed URL, write the transcript to Postgres, and stream progress over Realtime.",
 });
 
 export default function SupabaseIntegrationPage() {

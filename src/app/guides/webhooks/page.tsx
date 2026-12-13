@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Webhooks",
+  title: "Transcription webhooks",
   description:
     "Get a signed POST when a job finishes instead of holding a connection open, and verify it with your organization's signing secret.",
 });

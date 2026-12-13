@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Timestamps",
+  title: "Word-level timestamps",
   description:
-    "Word-level start/end times in Speech Revolutions transcripts: where they live in .words, the JSON shape, and how the SDK parses them.",
+    "Word-level start and end times in Speech Revolutions transcripts: where they live in .words, the JSON shape, and how each SDK parses them.",
 });
 
 export default function TimestampsGuidePage() {

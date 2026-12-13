@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "C# SDK",
+  title: "C# and .NET speech-to-text SDK",
   description:
-    "The official C# client for the Speech Revolutions STT API. Async methods throughout, targeting net8.0.",
+    "The official C# SDK for the Speech Revolutions speech-to-text API: async methods throughout, targeting net8.0, with uploads and speaker labels.",
 });
 
 export default function CsharpSdkPage() {

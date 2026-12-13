@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Speaker diarization",
+  title: "Speaker diarization: label who said what",
   description:
-    "Turn on speaker_labels to label who spoke each segment: per-word speaker tags, .utterances speaker turns, and how to render them.",
+    "Turn on speaker_labels to label who spoke each segment: per-word speaker tags, speaker turns in .utterances, and how to render them in your app.",
 });
 
 export default function DiarizationGuidePage() {

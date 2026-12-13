@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Sandbox",
+  title: "Sandbox (test mode) for the speech-to-text API",
   description:
-    "The sandbox (test mode): the same endpoints as production at test-api.speechrevolutions.com, a public test key, no account and no cost. It returns example transcripts.",
+    "The sandbox (test mode): production's endpoints at test-api.speechrevolutions.com, a public test key, no account and no cost. It returns example transcripts.",
 });
 
 const TEST = "https://test-api.speechrevolutions.com";

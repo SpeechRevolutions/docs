@@ -23,12 +23,17 @@ type PageMeta = Omit<Metadata, "title" | "description"> & {
   description: string;
 };
 
+const SUFFIX = " · Speech Revolutions Docs";
+
 export function docMeta(meta: PageMeta): Metadata {
   // A bare string gets the layout's title template, so the card says what the tab says.
-  const title =
-    typeof meta.title === "string" ? `${meta.title} · Speech Revolutions Docs` : meta.title.absolute;
+  // Past about 66 characters a results page cuts the title, so a long one drops the brand suffix.
+  const suffixed = typeof meta.title === "string" ? `${meta.title}${SUFFIX}` : meta.title.absolute;
+  const long = typeof meta.title === "string" && suffixed.length > 66;
+  const title = long ? (meta.title as string) : suffixed;
   return {
     ...meta,
+    ...(long ? { title: { absolute: title } } : {}),
     openGraph: {
       type: "website",
       siteName: `${SITE.name} Docs`,

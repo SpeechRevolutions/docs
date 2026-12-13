@@ -7,9 +7,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
-  title: { absolute: "Using Speech Revolutions with Amazon S3" },
+  title: { absolute: "Transcribe audio in Amazon S3 with Speech Revolutions" },
   description:
-    "Transcribe audio stored in Amazon S3 without downloading it: presign a short-lived GET URL, pass it to Speech Revolutions, and write the JSON transcript back to a bucket.",
+    "Transcribe audio stored in Amazon S3 without downloading it: presign a short-lived GET URL, pass it to the API, and write the transcript back to a bucket.",
 });
 
 export default function S3IntegrationPage() {

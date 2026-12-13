@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Go SDK",
+  title: "Go speech-to-text SDK",
   description:
-    "The official Go client for the Speech Revolutions STT API.",
+    "Install the official Go SDK for the Speech Revolutions speech-to-text API: transcribe files and URLs, add speaker labels, and follow job progress.",
 });
 
 export default function GoSdkPage() {

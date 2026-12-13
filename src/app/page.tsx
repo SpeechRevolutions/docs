@@ -16,7 +16,7 @@ export const metadata: Metadata = docMeta({
    * nor what it does.
    */
   title: {
-    absolute: "Speech Revolutions Docs — speech-to-text API reference and SDKs, batch and real-time",
+    absolute: "Speech Revolutions Docs: speech-to-text API, SDKs and reference",
   },
   description:
     "Production speech-to-text for developers. Transcribe audio with speaker labels, word timestamps, and multiple output formats, via SDK or one terminal command.",

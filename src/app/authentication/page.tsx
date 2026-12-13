@@ -6,9 +6,9 @@ import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = docMeta({
-  title: "Authentication",
+  title: "API keys and authentication",
   description:
-    "Create an API key in the console and set SPEECHREVOLUTIONS_API_KEY; the SDKs read it automatically.",
+    "Create an API key in the console and set SPEECHREVOLUTIONS_API_KEY; the SDKs read it automatically. Send it as X-API-Key or a Bearer token over HTTP.",
 });
 
 export default function AuthPage() {

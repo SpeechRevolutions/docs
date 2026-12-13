@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = docMeta({
   title: "Developer hub",
   description:
-    "Everything to build on the Speech Revolutions API in one place: get an API key, the quickstart, API reference and OpenAPI spec, SDKs, the MCP server and the versioning policy.",
+    "Everything to build on the Speech Revolutions API in one place: API keys, the quickstart, the API reference and OpenAPI spec, SDKs and the MCP server.",
 });
 
 /*

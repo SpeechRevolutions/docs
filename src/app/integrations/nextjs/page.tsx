@@ -7,9 +7,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
-  title: { absolute: "Using Speech Revolutions with Next.js" },
+  title: { absolute: "Next.js speech-to-text with Speech Revolutions" },
   description:
-    "Call Speech Revolutions from the server side of your Next.js app (a Route Handler or a Server Action) so your API key never reaches the browser. Covers file upload, live progress, and a webhook Route Handler.",
+    "Call Speech Revolutions from a Next.js Route Handler or Server Action so your API key never reaches the browser: uploads, live progress and webhooks.",
 });
 
 export default function NextjsIntegrationPage() {

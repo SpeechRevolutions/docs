@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = docMeta({
-  title: "Vapi",
+  title: "Vapi custom transcriber",
   description:
-    "Set Speech Revolutions as the custom transcriber of a Vapi voice assistant through wss://api.speechrevolutions.com/v1/vapi. Verified against Vapi's documented protocol; not yet run on a Vapi account.",
+    "Set Speech Revolutions as the custom transcriber of a Vapi voice assistant through wss://api.speechrevolutions.com/v1/vapi, with the settings it needs.",
 });
 
 export default function VapiPage() {

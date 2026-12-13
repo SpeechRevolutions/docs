@@ -40,7 +40,7 @@ function hub(path: string) {
 
 export function hubMetadata(path: string): Metadata {
   const h = hub(path);
-  return docMeta({ title: h.title, description: h.description });
+  return docMeta({ title: h.metaTitle ?? h.title, description: h.description });
 }
 
 export function HubPage({ path }: { path: string }) {
