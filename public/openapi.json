@@ -40,6 +40,10 @@
   ],
   "tags": [
     {
+      "name": "Upload",
+      "description": "Create a job from a URL, or upload a file in three calls. The SDKs wrap this."
+    },
+    {
       "name": "Jobs",
       "description": "Status, progress, listing and cancellation."
     },
@@ -49,6 +53,250 @@
     }
   ],
   "paths": {
+    "/api/v1/upload": {
+      "post": {
+        "operationId": "createUploadJob",
+        "tags": [
+          "Upload"
+        ],
+        "summary": "Create a job from a URL, or get a URL to upload a file to",
+        "description": "The job-creation step of the upload flow the official SDKs use (`transcribe()` does all of it for you).\n\n**From a URL:** send `audio_url`. The job is queued at once; follow it at the `Location` header (`GET /api/v1/jobs/{job_id}`).\n\n**From a file:** send `file_size`, PUT the bytes to `upload_url` with the returned `content_type`, then call `POST /api/v1/upload/complete`. While the PUT is running, call `POST /api/v1/upload/progress` at least every 60 seconds (the SDKs do it every 10): a pending upload with no progress for 60 seconds is dropped.\n\nSend an `Idempotency-Key` to make retries safe: a retry with the same key returns the same job.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadRequest"
+              },
+              "examples": {
+                "url": {
+                  "summary": "Transcribe a public URL",
+                  "value": {
+                    "audio_url": "https://docs.speechrevolutions.com/samples/diamond-necklace.mp3",
+                    "speaker_labels": true
+                  }
+                },
+                "file": {
+                  "summary": "Upload a file",
+                  "value": {
+                    "file_size": 377144,
+                    "output_type": "json"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The job, and where to upload the file when `file_size` was given.",
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/Location"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/IdempotencyConflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RouteRateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/upload/progress": {
+      "post": {
+        "operationId": "reportUploadProgress",
+        "tags": [
+          "Upload"
+        ],
+        "summary": "Keep a pending file upload alive",
+        "description": "Call at least every 60 seconds while the PUT to `upload_url` is running (the SDKs call it every 10). A pending upload with no progress call for 60 seconds is dropped.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobIdBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Still pending.",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RouteRateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/upload/complete": {
+      "post": {
+        "operationId": "completeUpload",
+        "tags": [
+          "Upload"
+        ],
+        "summary": "Queue the job once the file is uploaded",
+        "description": "Call after the PUT to `upload_url` has finished. The stored object is checked here, so a job whose bytes never arrived is refused now (400) rather than failing later. Then follow the job at `GET /api/v1/jobs/{job_id}`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobIdBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Queued.",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "enqueued"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "This job is already being completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RouteRateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
     "/api/v1/jobs": {
       "get": {
         "operationId": "listJobs",
@@ -696,6 +944,16 @@
           "type": "string",
           "format": "uuid"
         }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "description": "Any unique string, up to 255 characters, e.g. a UUID. A retry with the same key within 24 hours returns the first job instead of creating a second one. Reusing a key with a different body returns 422; a retry while the first request is still running returns 409 with `Retry-After: 1`."
       }
     },
     "responses": {
@@ -827,6 +1085,36 @@
           },
           "X-RateLimit-Reset": {
             "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        }
+      },
+      "IdempotencyConflict": {
+        "description": "A request with this Idempotency-Key is still in progress. Retry after `Retry-After` seconds.",
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "Temporarily at capacity. Retry after `Retry-After` seconds.",
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
           }
         }
       }
@@ -1033,6 +1321,165 @@
                 "input": {}
               }
             }
+          }
+        }
+      },
+      "UploadRequest": {
+        "type": "object",
+        "description": "Give exactly one of `file_size` (you will upload the file) or `audio_url` (we fetch it). Every other field is optional.",
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "output_type": {
+            "$ref": "#/components/schemas/OutputType"
+          },
+          "word_timestamps": {
+            "type": "boolean",
+            "default": true
+          },
+          "speaker_labels": {
+            "type": "boolean",
+            "default": false,
+            "description": "Speaker diarization. Add-on, +$0.02 per audio hour."
+          },
+          "nltk": {
+            "type": "boolean",
+            "default": true,
+            "description": "Punctuation and sentence segmentation."
+          },
+          "custom_vocabulary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keyterms: names and terms, as a list of strings. Given to the model and matched by sound. Add-on, +$0.02 per audio hour."
+          },
+          "language": {
+            "type": "string",
+            "description": "ISO 639-1 code of the spoken language, from the 99 supported languages (e.g. `en`, `ru`, `de`). Omit it, or pass `auto`, for automatic language detection (the default), which also handles audio that switches language mid-file. When you set a language, detection is skipped and the whole file is transcribed in that language. Setting the wrong language translates the audio into it (Russian audio sent with `en` comes back as an English translation) and disables mid-file language switching. An unsupported code returns 422 with a message naming the bad value."
+          },
+          "summarize": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add a `summary` (`text`, `bullets`) to the JSON output. Add-on, +$0.02 per audio hour."
+          },
+          "filter_profanity": {
+            "type": "boolean",
+            "default": false,
+            "description": "Mask strong profanity (`s***`) in every output format. Included at no extra cost."
+          },
+          "auto_chapters": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add `chapters` (`start`, `end`, `headline`, `gist`) covering the whole recording to the JSON output. Billed with summarization: +$0.02 per audio hour, once, with or without `summarize`."
+          },
+          "known_speakers": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "A list, or a comma-separated string, of names or roles that may be speaking (up to 20, 60 characters each), e.g. `Agent,Customer`. Each diarized speaker is matched to one of them, or left unnamed; the JSON gains `speaker_names`. Needs `speaker_labels`. Add-on, +$0.02 per audio hour."
+          },
+          "redact_pii": {
+            "type": "boolean",
+            "default": false,
+            "description": "Replace personal information in every output format with its type (`[PERSON_NAME]`) or `####`. Add-on, +$0.04 per audio hour. If the detection model is unavailable, only the pattern types (email, phone, card, SSN, IP) are redacted, the JSON says `pii_status: \"patterns_only\"`, and the add-on is not charged."
+          },
+          "redact_pii_policies": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "A list, or a comma-separated string, of types to redact; default all: person_name, organization, location, address, date_of_birth, date, account_number, email_address, phone_number, credit_card_number, us_social_security_number, ip_address."
+          },
+          "redact_pii_sub": {
+            "type": "string",
+            "enum": [
+              "entity_name",
+              "hash"
+            ],
+            "default": "entity_name",
+            "description": "`entity_name` replaces with `[TYPE]`, `hash` with `####`."
+          },
+          "entity_detection": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add `entities` (`entity_type`, `text`, `start`, `end`) to the JSON output: people, organisations, places, addresses, dates and identifying numbers. Add-on, +$0.04 per audio hour."
+          },
+          "paragraphs": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add speaker-aware `paragraphs` (with their sentences and times) to the JSON output."
+          },
+          "verbatim": {
+            "type": "boolean",
+            "description": "Keep (true) or drop (false) fillers and false starts. Omit for the server default."
+          },
+          "callback_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Webhook URL to POST to when the job completes or fails permanently."
+          },
+          "file_size": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Size in bytes of the file you are about to upload. Give this or `audio_url`. The real size is checked at `/api/v1/upload/complete`."
+          },
+          "audio_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "A public URL to fetch the audio from instead of uploading it. Give this or `file_size`. With a URL the job is queued at once: no `upload_url` is returned and no further call is needed."
+          }
+        }
+      },
+      "UploadResponse": {
+        "type": "object",
+        "required": [
+          "job_id",
+          "download_url",
+          "content_type",
+          "expires_in"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "upload_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "PUT the file's bytes here. Null when `audio_url` was given."
+          },
+          "download_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Where the finished transcript will be readable. Poll `GET /api/v1/jobs/{job_id}` (the `Location` header) for status."
+          },
+          "content_type": {
+            "type": "string",
+            "description": "The Content-Type to send with the PUT. The signature covers it, so it must match exactly."
+          },
+          "expires_in": {
+            "type": "integer",
+            "description": "Seconds until the presigned URLs expire."
           }
         }
       }

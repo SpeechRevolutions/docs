@@ -11,11 +11,9 @@ export const metadata: Metadata = docMeta({
 });
 
 /*
- * How audio gets in, by size and source. This page used to document the upload endpoints the
- * SDKs call internally (create, presigned PUT, progress, complete, multipart). Those are the
- * SDKs' transport, not a public API: they are not in the API reference, and nothing here tells a
- * reader to call them. The page leads with the SDKs; /api/v1/transcribe appears only as the
- * terminal path for quick tests.
+ * How audio gets in, by size and source. The page leads with the SDKs. The single-shot upload
+ * routes (create, presigned PUT, progress, complete) are in the API reference for callers without
+ * an SDK; multipart stays SDK-only. Every curl block on this page was run against production.
  */
 export default function UploadingFilesPage() {
   return (
@@ -139,6 +137,58 @@ Console.WriteLine(result.Text);`,
         The <Link href="/api-reference/transcribe">one-request transcription</Link> guide covers
         the stream, its events, and how to resume if the connection drops.
       </p>
+
+      <h2>Without an SDK</h2>
+      <p>
+        <Link href="/api-reference/endpoints/create-upload-job">
+          <code>POST /api/v1/upload</code>
+        </Link>{" "}
+        creates the job. With <code>audio_url</code> that is the only call: the job is queued at
+        once, and the <code>Location</code> header points at its status. Send an{" "}
+        <code>Idempotency-Key</code> so a retry after a network error returns the same job instead
+        of a second one. These examples use <code>jq</code>.
+      </p>
+      <CodeBlock
+        language="bash"
+        code={`curl -s -X POST "${SITE.apiBase}/api/v1/upload" \\
+  -H "X-API-Key: $SPEECHREVOLUTIONS_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{"audio_url": "https://docs.speechrevolutions.com/samples/diamond-necklace.mp3"}' | jq .job_id`}
+      />
+      <p>
+        For a local file, send <code>file_size</code>, PUT the bytes to the returned{" "}
+        <code>upload_url</code> with the returned <code>content_type</code>, then call{" "}
+        <Link href="/api-reference/endpoints/complete-upload">
+          <code>POST /api/v1/upload/complete</code>
+        </Link>
+        . If the PUT takes longer than a minute, call{" "}
+        <Link href="/api-reference/endpoints/report-upload-progress">
+          <code>POST /api/v1/upload/progress</code>
+        </Link>{" "}
+        at least every 60 seconds while it runs, or the pending upload is dropped.
+      </p>
+      <CodeBlock
+        language="bash"
+        code={`FILE=meeting.mp3
+JOB=$(curl -s -X POST "${SITE.apiBase}/api/v1/upload" \\
+  -H "X-API-Key: $SPEECHREVOLUTIONS_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d "{\\"file_size\\": $(wc -c < "$FILE" | tr -d ' ')}")
+JOB_ID=$(echo "$JOB" | jq -r .job_id)
+
+curl -s -X PUT "$(echo "$JOB" | jq -r .upload_url)" \\
+  -H "Content-Type: $(echo "$JOB" | jq -r .content_type)" \\
+  --upload-file "$FILE"
+
+curl -s -X POST "${SITE.apiBase}/api/v1/upload/complete" \\
+  -H "X-API-Key: $SPEECHREVOLUTIONS_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d "{\\"job_id\\": \\"$JOB_ID\\"}"
+
+# Then poll the job until it is complete
+curl -s "${SITE.apiBase}/api/v1/jobs/$JOB_ID" -H "X-API-Key: $SPEECHREVOLUTIONS_API_KEY"`}
+      />
 
       <h2>Formats and limits</h2>
       <p>
