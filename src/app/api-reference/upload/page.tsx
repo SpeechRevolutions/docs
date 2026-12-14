@@ -189,6 +189,13 @@ curl -s -X POST "${SITE.apiBase}/api/v1/upload/complete" \\
 # Then poll the job until it is complete
 curl -s "${SITE.apiBase}/api/v1/jobs/$JOB_ID" -H "X-API-Key: $SPEECHREVOLUTIONS_API_KEY"`}
       />
+      <p>
+        Both calls that queue a job (<code>upload</code> with <code>audio_url</code>, and{" "}
+        <code>upload/complete</code>) answer <code>200</code> with a <code>Location</code> header.
+        Send <code>Prefer: respond-async</code> to get <code>202 Accepted</code> instead, with{" "}
+        <code>Preference-Applied: respond-async</code>. The body is the same either way. The SDKs
+        don&apos;t send it, so they keep getting 200.
+      </p>
 
       <h2>Formats and limits</h2>
       <p>

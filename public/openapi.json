@@ -64,6 +64,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/PreferRespondAsync"
           }
         ],
         "requestBody": {
@@ -98,6 +101,39 @@
             "headers": {
               "Location": {
                 "$ref": "#/components/headers/Location"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: sent instead of 200 when the request has `Prefer: respond-async`. Only when the request has `audio_url` (the job is queued at once). With `file_size` the job waits for your upload, so the answer stays 200 even when asked. Same body as 200.",
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/Location"
+              },
+              "Preference-Applied": {
+                "$ref": "#/components/headers/Preference-Applied"
               },
               "RateLimit-Policy": {
                 "$ref": "#/components/headers/RateLimit-Policy"
@@ -250,6 +286,48 @@
               },
               "X-RateLimit-Reset": {
                 "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "Location": {
+                "$ref": "#/components/headers/Location"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "enqueued"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: sent instead of 200 when the request has `Prefer: respond-async`. The job is queued. Same body as 200.",
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/Location"
+              },
+              "Preference-Applied": {
+                "$ref": "#/components/headers/Preference-Applied"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
               }
             },
             "content": {
@@ -294,7 +372,12 @@
           "503": {
             "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PreferRespondAsync"
+          }
+        ]
       }
     },
     "/api/v1/jobs": {
@@ -954,6 +1037,18 @@
           "maxLength": 255
         },
         "description": "Any unique string, up to 255 characters, e.g. a UUID. A retry with the same key within 24 hours returns the first job instead of creating a second one. Reusing a key with a different body returns 422; a retry while the first request is still running returns 409 with `Retry-After: 1`."
+      },
+      "PreferRespondAsync": {
+        "name": "Prefer",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "respond-async"
+          ]
+        },
+        "description": "Send `respond-async` (RFC 7240) to get `202 Accepted` when this call queues a job. The body and `Location` are the same as the 200; without it the API answers 200, which every released SDK expects."
       }
     },
     "responses": {
@@ -1533,6 +1628,15 @@
         "description": "The created job's status route, `/api/v1/jobs/{job_id}`.",
         "schema": {
           "type": "string"
+        }
+      },
+      "Preference-Applied": {
+        "description": "`respond-async` when the 202 was sent because the request asked for it.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "respond-async"
+          ]
         }
       }
     }
