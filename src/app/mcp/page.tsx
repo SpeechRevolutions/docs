@@ -37,9 +37,11 @@ export default function McpPage() {
 
       <h2>Hosted server</h2>
       <p>
-        Add <code>{REMOTE}</code> as a remote MCP server (Streamable HTTP). The first time
-        your client connects, it opens a Speech Revolutions sign-in page: pick the organization
-        to bill and click Allow. The client gets its own key for that organization, and you can
+        Add <code>{REMOTE}</code> as a remote MCP server (Streamable HTTP). The first time a tool
+        needs your account, your client opens a Speech Revolutions sign-in page (some clients,
+        such as ChatGPT, open it as soon as you connect): pick the organization to bill and click
+        Allow. Until then you can call <code>try_example_transcription</code> without signing in.
+        The client gets its own key for that organization, and you can
         disconnect it any time under Settings &rarr; Connected apps in{" "}
         <a href={SITE.consoleUrl}>the console</a>.
       </p>
