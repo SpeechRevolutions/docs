@@ -157,7 +157,7 @@ export default function FeaturesPage() {
                 <code>false</code>
               </td>
               <td>
-                Adds <code>entities</code> (type, text, start, end) to the JSON output. Add-on, +${ADD_ONS[6].perHour.toFixed(2)}/hr
+                Adds <code>entities</code> (<code>entity_type</code>, <code>text</code>, <code>start</code>, <code>end</code>) to the JSON output. Add-on, +${ADD_ONS[6].perHour.toFixed(2)}/hr
               </td>
             </tr>
             <tr>
