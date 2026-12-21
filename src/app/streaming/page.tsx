@@ -1,3 +1,4 @@
+import { LIVE_OURS, sec2 } from "@/content/benchmarks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeTabs } from "@/components/CodeTabs";
 import { Callout } from "@/components/DocsUI";
@@ -19,7 +20,7 @@ export default function StreamingPage() {
       <p>
         Stream live audio over a WebSocket and get text back as people speak: a partial for the
         open utterance about three times a second, and a final shortly after each utterance
-        ends (a median 0.45 s in our <Link href="/benchmarks#streaming">benchmarks</Link>). For recorded files, use <Link href="/getting-started">batch transcription</Link>{" "}
+        ends (a median {sec2(LIVE_OURS.finalS)} in our <Link href="/benchmarks#streaming">benchmarks</Link>). For recorded files, use <Link href="/getting-started">batch transcription</Link>{" "}
         instead: it is faster, cheaper and more accurate on a whole file.
       </p>
       <p>

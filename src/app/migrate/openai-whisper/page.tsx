@@ -1,3 +1,4 @@
+import { DER_MODELS_WORD, DER_RECORDINGS, RUN_ON, SUITE_BY_POOLED, pct1 } from "@/content/benchmarks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Callout } from "@/components/DocsUI";
 import { MigrationCompare } from "@/components/MigrationCompare";
@@ -5,6 +6,8 @@ import { LIMITS, SITE } from "@/lib/constants";
 import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+
+const [DER_OURS, DER_NEXT] = SUITE_BY_POOLED;
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
@@ -192,7 +195,7 @@ export default function MigrateOpenAIWhisperPage() {
         <code>gpt-4o-transcribe</code> does not diarize; OpenAI offers the separate{" "}
         <code>gpt-4o-transcribe-diarize</code> model (as of July 2026). Speech Revolutions
         diarizes in the same call: set <code>speaker_labels=true</code> (an add-on, +$0.02 per audio hour) and read{" "}
-        <code>result.utterances</code>. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for the next best, AssemblyAI STT-3.7 (61 meeting recordings, 0.25 s collar; our production API on 2026-12-05). See the{" "}
+        <code>result.utterances</code>. Zephyr has the lowest pooled diarization error rate of the {DER_MODELS_WORD} models in our benchmark suite: {pct1(DER_OURS.pooled)} against {pct1(DER_NEXT.pooled)} for the next best, {DER_NEXT.provider} {DER_NEXT.model} ({DER_RECORDINGS} meeting recordings, 0.25 s collar; our production API on {RUN_ON.ours}). See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>

@@ -1,3 +1,4 @@
+import { DER_MODELS_WORD, RUN_ON, SUITE_BY_POOLED, derRow, pct1 } from "@/content/benchmarks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Callout } from "@/components/DocsUI";
 import { MigrationCompare } from "@/components/MigrationCompare";
@@ -5,6 +6,10 @@ import { LIMITS, SITE } from "@/lib/constants";
 import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+
+const [DER_OURS] = SUITE_BY_POOLED;
+const AAI = derRow("AssemblyAI", "STT-3.7");
+
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
@@ -199,7 +204,7 @@ export default function MigrateAssemblyAIPage() {
         AssemblyAI enables diarization with <code>speaker_labels: true</code>.
         Speech Revolutions uses the same <code>speaker_labels</code> flag (an add-on, +$0.02 per audio hour) and
         returns <code>utterances</code> in the same way, so speaker-turn code ports with
-        few changes. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for AssemblyAI STT-3.7, and 10.6% against 25.0% on AMI single distant microphone (0.25 s collar; our production API on 2026-12-05, AssemblyAI on 2026-11-29). On AMI headset the two are level, at 21.0% and 20.6%. See the{" "}
+        few changes. Zephyr has the lowest pooled diarization error rate of the {DER_MODELS_WORD} models in our benchmark suite: {pct1(DER_OURS.pooled)} against {pct1(AAI.pooled)} for AssemblyAI STT-3.7, and {pct1(DER_OURS.ami)} against {pct1(AAI.ami)} on AMI single distant microphone (0.25 s collar; our production API on {RUN_ON.ours}, AssemblyAI on {AAI.runOn}). On AMI headset the two are level, at {pct1(DER_OURS.amiHeadset)} and {pct1(AAI.amiHeadset)}. See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>

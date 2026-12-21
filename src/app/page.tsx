@@ -1,9 +1,13 @@
+import { DER_MODELS_WORD, RUN_ON, SUITE_BY_POOLED, pct1 } from "@/content/benchmarks";
 import { CodeTabs } from "@/components/CodeTabs";
 import { Callout } from "@/components/DocsUI";
 import { LIMITS, SITE } from "@/lib/constants";
 import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+
+const [DER_OURS, DER_NEXT] = SUITE_BY_POOLED;
+
 
 export const metadata: Metadata = docMeta({
   /*
@@ -183,9 +187,9 @@ Console.WriteLine(result.Text);`,
       <ul>
         <li>
           <strong>Zephyr</strong>, our speech-to-text engine, with the{" "}
-          <Link href="/benchmarks">lowest pooled diarization error rate</Link> of the six models
-          in our benchmark suite (17.1% against 22.7% for the next best, at a 0.25 s collar; production,
-          2026-12-05)
+          <Link href="/benchmarks">lowest pooled diarization error rate</Link> of the{" "}
+          {DER_MODELS_WORD} models in our benchmark suite ({pct1(DER_OURS.pooled)} against{" "}
+          {pct1(DER_NEXT.pooled)} for the next best, at a 0.25 s collar; production, {RUN_ON.ours})
         </li>
         <li>Speaker diarization and word-level timestamps</li>
         <li>

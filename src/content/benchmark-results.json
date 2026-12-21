@@ -1,0 +1,149 @@
+{
+  "_comment": [
+    "Every published benchmark number on www.speechrevolutions.com and docs.speechrevolutions.com comes from this file.",
+    "Two byte-identical copies: landing/src/content/benchmark-results.json (the one to edit) and docs/src/content/benchmark-results.json. Edit landing's, then: cp landing/src/content/benchmark-results.json docs/src/content/benchmark-results.json",
+    "`npm run check:claims` (run automatically before `npm run build` in both apps) fails if the copies differ or if a sentence on the site stops being true of these numbers; its message names the sentence to rewrite.",
+    "Values are stored at the precision the most precise surface prints (VoxConverse to two decimals for the homepage chart); pages round them. Order of rows does not matter for correctness: pages sort where order is part of the claim.",
+    "Lists are best first as they appear in the tables. Prices and signup credit are not here: they live in landing/src/lib/constants.ts and docs/src/lib/constants.ts (they must equal what billing charges)."
+  ],
+  "runDates": {
+    "ours": "2026-12-05",
+    "batchOthers": "2026-11-29 and 2026-12-04",
+    "streamingOthers": "2026-11-04 and 2026-11-05",
+    "switchingOthers": "2026-12-04",
+    "voxconverseOurs": "2026-12-06",
+    "voxconverseOthers": "2026-12-06",
+    "pricesChecked": "2026-12-05"
+  },
+  "diarization": {
+    "recordings": 61,
+    "referenceHours": 25,
+    "suite": [
+      { "provider": "Speech Revolutions", "model": "Zephyr", "amiHeadset": 21.0, "ami": 10.6, "notsofar": 12.1, "dipco": 26.9, "pooled": 17.1, "pooledStrict": 24.9, "pooledStrictCi": [22.3, 27.4], "strict": { "amiHeadset": 27.7, "ami": 15.6, "notsofar": 28.5, "dipco": 37.8 }, "ours": true },
+      { "provider": "AssemblyAI", "model": "STT-3.7", "runOn": "2026-11-29", "amiHeadset": 20.6, "ami": 25.0, "notsofar": 19.5, "dipco": 26.6, "pooled": 22.7, "pooledStrict": 32.9, "pooledStrictCi": [30.2, 35.5], "strict": { "amiHeadset": 28.0, "ami": 32.9, "notsofar": 43.1, "dipco": 38.8 } },
+      { "provider": "ElevenLabs", "model": "Scribe v3", "amiHeadset": 22.7, "ami": 26.7, "notsofar": 21.6, "dipco": 27.7, "pooled": 24.6, "pooledStrict": 35.6, "strict": { "amiHeadset": 30.9, "ami": 35.2, "notsofar": 47.1, "dipco": 40.2 } },
+      { "provider": "Gladia", "model": "Solaria-3", "amiHeadset": 22.4, "ami": 27.2, "notsofar": 24.2, "dipco": 29.6, "pooled": 25.2, "pooledStrict": 35.6, "strict": { "amiHeadset": 29.8, "ami": 35.1, "notsofar": 49.9, "dipco": 41.5 } },
+      { "provider": "ElevenLabs", "model": "Scribe v2", "amiHeadset": 25.6, "ami": 30.8, "notsofar": 24.7, "dipco": 30.5, "pooled": 27.9, "pooledStrict": 39.2 },
+      { "provider": "Deepgram", "model": "Nova-3", "amiHeadset": 21.0, "ami": 29.0, "notsofar": 28.5, "dipco": 60.9, "pooled": 29.7, "pooledStrict": 41.1, "strict": { "amiHeadset": 28.4, "ami": 37.5, "notsofar": 55.8, "dipco": 77.2 } }
+    ],
+    "voxconverse": {
+      "recordings": 20,
+      "rows": [
+        { "provider": "Speech Revolutions", "model": "Zephyr", "strict": 3.64, "collar": 2.03, "ours": true },
+        { "provider": "AssemblyAI", "model": "STT-3.7", "strict": 9.00, "collar": 6.63 },
+        { "provider": "Gladia", "model": "Solaria-3", "strict": 10.33, "collar": 7.86 },
+        { "provider": "Deepgram", "model": "Nova-3", "strict": 10.48, "collar": 8.06 },
+        { "provider": "ElevenLabs", "model": "Scribe v2", "strict": 10.61, "collar": 8.09 },
+        { "provider": "ElevenLabs", "model": "Scribe v3", "strict": 11.02, "collar": 8.46 }
+      ]
+    },
+    "components": {
+      "ours": { "missedSpeech": 0.9, "falseAlarm": 1.9, "speakerConfusion": 0.9 },
+      "othersMissedSpeech": [3.8, 4.6],
+      "othersFalseAlarm": [4.7, 5.2],
+      "lowestConfusion": { "name": "AssemblyAI STT-3.7", "value": 0.2 }
+    }
+  },
+  "englishWer": {
+    "files": 344,
+    "rows": [
+      { "name": "Speech Revolutions Zephyr", "overall": 7.22, "ci": [6.37, 8.09], "sets": [1.39, 3.45, 7.31, 2.69], "ours": true },
+      { "name": "ElevenLabs Scribe v3", "overall": 7.30, "ci": [6.37, 8.25], "sets": [1.34, 3.22, 7.38, 3.19] },
+      { "name": "AssemblyAI STT-3.7", "overall": 7.70, "ci": [6.83, 8.63], "sets": [1.54, 2.69, 7.80, 2.94] },
+      { "name": "ElevenLabs Scribe v2", "overall": 7.78, "ci": [6.84, 8.76], "sets": [1.20, 3.22, 7.87, 2.77] },
+      { "name": "Gladia Solaria-3", "overall": 7.80, "ci": [6.91, 8.74], "sets": [1.20, 3.57, 7.89, 2.77] },
+      { "name": "Deepgram Nova-3", "overall": 9.74, "ci": [8.38, 11.42], "sets": [2.40, 6.85, 9.84, 3.19] }
+    ]
+  },
+  "timestamps": {
+    "files": 20,
+    "words": "80,000",
+    "rows": [
+      { "name": "Speech Revolutions Zephyr", "startMs": 40, "within100": 88, "endMs": 20, "ours": true },
+      { "name": "Gladia Solaria-3", "startMs": 39, "within100": 88, "endMs": 27 },
+      { "name": "AssemblyAI STT-3.7", "startMs": 40, "within100": 85, "endMs": 46 },
+      { "name": "ElevenLabs Scribe v3", "startMs": 58, "within100": 84, "endMs": 20 },
+      { "name": "ElevenLabs Scribe v2", "startMs": 60, "within100": 83, "endMs": 20 },
+      { "name": "Deepgram Nova-3", "startMs": 65, "within100": 71, "endMs": 70 }
+    ]
+  },
+  "languageSwitching": {
+    "files": 80,
+    "languages": 14,
+    "rows": [
+      { "name": "Speech Revolutions Zephyr", "wer": 8.4, "labels": "Yes, per word", "detection": 96.8, "latencyS": 1.89, "ours": true },
+      { "name": "Gladia Solaria-1", "mode": "code switching on", "wer": 18.1, "labels": "Yes, per utterance", "detection": 95.0, "latencyS": 1.97 },
+      { "name": "Deepgram Nova-3", "mode": "language=multi", "wer": 19.8, "labels": "Yes, per word", "detection": 62.6, "latencyS": 2.94 },
+      { "name": "AssemblyAI STT-3.7", "mode": "language detection on", "runOn": "2026-11-29", "wer": 18.9, "labels": "Not measured", "detection": null, "latencyS": null },
+      { "name": "ElevenLabs Scribe v3", "wer": 2.9, "labels": "No", "detection": null, "latencyS": null },
+      { "name": "ElevenLabs Scribe v2", "wer": 3.6, "labels": "No", "detection": null, "latencyS": null }
+    ]
+  },
+  "streaming": {
+    "streams": 10,
+    "speed": [
+      { "provider": "Speech Revolutions", "model": "Zephyr Realtime", "partialS": 0.07, "finalS": 0.45, "ours": true },
+      { "provider": "Deepgram", "model": "Nova-3", "partialS": 0.40, "finalS": 0.70 },
+      { "provider": "AssemblyAI", "model": "Universal-3.6 Pro", "partialS": 0.74, "finalS": 0.77 },
+      { "provider": "Soniox", "model": "stt-rt-v6", "partialS": 0.77, "finalS": 0.33 },
+      { "provider": "ElevenLabs", "model": "Scribe v2 Realtime", "partialS": 0.84, "finalS": 1.83 },
+      { "provider": "OpenAI", "model": "gpt-transcribe", "partialS": 4.54, "finalS": 1.26 }
+    ],
+    "sets": {
+      "utterances": 100,
+      "columns": ["Speech Revolutions Zephyr Realtime", "AssemblyAI Universal-3.6 Pro", "Soniox stt-rt-v6", "ElevenLabs Scribe v2 Realtime", "OpenAI gpt-transcribe"],
+      "rows": [
+        { "language": "Japanese", "set": "ReazonSpeech", "metric": "character error rate", "values": [16.99, 21.46, 28.87, 26.95, 22.34] },
+        { "language": "Japanese", "set": "JSUT", "metric": "character error rate", "values": [5.88, 6.15, 6.38, 7.37, 7.96] },
+        { "language": "Japanese", "set": "Common Voice", "metric": "character error rate", "values": [12.52, 14.43, 16.94, 15.67, 14.05] },
+        { "language": "Japanese", "set": "FLEURS", "metric": "character error rate", "values": [4.42, 3.93, 3.41, 4.36, 4.95] },
+        { "language": "Russian", "set": "GOLOS crowd", "metric": "word error rate", "values": [5.82, 14.86, 18.67, 18.67, 10.64] },
+        { "language": "Russian", "set": "GOLOS far-field", "metric": "word error rate", "values": [11.3, 17.83, 19.78, 23.48, 16.74] },
+        { "language": "Russian", "set": "Common Voice", "metric": "word error rate", "values": [6.19, 11.57, 10.75, 11.45, 4.91] },
+        { "language": "Russian", "set": "FLEURS", "metric": "word error rate", "values": [5.8, 5.65, 4.73, 4.52, 5.29] }
+      ]
+    },
+    "shortUtterances": {
+      "clips": 392,
+      "oursFinalMedianS": 0.28,
+      "rows": [
+        { "name": "Speech Revolutions Zephyr Realtime", "exact": 80.4, "ours": true },
+        { "name": "OpenAI gpt-transcribe", "exact": 78.1 },
+        { "name": "Deepgram Nova-3", "exact": 78.1 },
+        { "name": "AssemblyAI Universal-3.6 Pro", "exact": 77.3 },
+        { "name": "Soniox stt-rt-v6", "exact": 75.5 },
+        { "name": "ElevenLabs Scribe v2 Realtime", "exact": 75.5 },
+        { "name": "Gladia Solaria-1", "exact": 70.2 }
+      ]
+    }
+  },
+  "competitorPrices": [
+    { "name": "ElevenLabs Scribe v3", "perHour": 0.20 },
+    { "name": "AssemblyAI STT-3.7", "perHour": 0.21 },
+    { "name": "Deepgram Nova-3 Multilingual", "perHour": 0.31 },
+    { "name": "AWS Transcribe", "perHour": 0.36 },
+    { "name": "Google Cloud STT V2", "perHour": 0.96 }
+  ],
+  "production": {
+    "stats": {
+      "window": "30 days to 2026-12-06",
+      "batchJobs": "316,496",
+      "audioHours": "64,733",
+      "jobsPerDay": "10,000+",
+      "hoursPerDay": "2,000+",
+      "hoursPerMonth": "60,000+"
+    },
+    "throughput": {
+      "allJobsMedianSeconds": 2.2,
+      "allJobsP90Seconds": 15.4,
+      "tenMinuteFileMedianSeconds": 17,
+      "tenMinuteFileP90Seconds": 44,
+      "oneHourFileMedianSeconds": 36,
+      "oneHourFileP90Seconds": 48,
+      "twoHourFileMedianSeconds": 51,
+      "twoHourFileP90Seconds": 70,
+      "measuredJobs": "180,552",
+      "measuredWindow": "seven days to 2026-12-06"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { DER_MODELS_WORD, DER_RECORDINGS, RUN_ON, SUITE_BY_POOLED, pct1 } from "@/content/benchmarks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeTabs } from "@/components/CodeTabs";
 import { Callout } from "@/components/DocsUI";
@@ -5,6 +6,9 @@ import { docMeta } from "@/lib/metadata";
 import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
+
+const [DER_OURS, DER_NEXT] = SUITE_BY_POOLED;
+
 
 export const metadata: Metadata = docMeta({
   title: "Speaker diarization: label who said what",
@@ -25,15 +29,16 @@ export default function DiarizationGuidePage() {
       <Callout title="Benchmark results" tone="tip">
         <p>
           In our public benchmark suite, Zephyr has the{" "}
-          <strong>lowest pooled diarization error rate (DER)</strong> of the six models
-          tested: 17.1% against 22.7% for AssemblyAI STT-3.7, on 61 meeting recordings at a
-          0.25 s collar (our production API on 2026-12-05). Some providers don&apos;t support diarization at all,
+          <strong>lowest pooled diarization error rate (DER)</strong> of the {DER_MODELS_WORD} models
+          tested: {pct1(DER_OURS.pooled)} against {pct1(DER_NEXT.pooled)} for {DER_NEXT.provider}{" "}
+          {DER_NEXT.model}, on {DER_RECORDINGS} meeting recordings at a 0.25 s collar (our production
+          API on {RUN_ON.ours}). Some providers don&apos;t support diarization at all,
           including OpenAI&apos;s <code>gpt-4o-transcribe</code> (as of July
           2026). See the{" "}
           <Link href="/benchmarks">benchmarks page</Link> for the full
           provider-by-provider numbers and methodology, and{" "}
           <a href={`${SITE.landingUrl}/best-speaker-diarization-api`}>
-            speaker diarization measured across six models
+            speaker diarization measured across {DER_MODELS_WORD} models
           </a>{" "}
           for interview and meeting audio side by side.
         </p>

@@ -1,3 +1,4 @@
+import { DER_MODELS_WORD, DER_RECORDINGS, RUN_ON, SUITE_BY_POOLED, derRow, pct1 } from "@/content/benchmarks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Callout } from "@/components/DocsUI";
 import { MigrationCompare } from "@/components/MigrationCompare";
@@ -5,6 +6,8 @@ import { LIMITS, SITE } from "@/lib/constants";
 import { docMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+
+const [DER_OURS, DER_NEXT] = SUITE_BY_POOLED;
 
 export const metadata: Metadata = docMeta({
   // Already names the brand; the layout template would add it a second time.
@@ -221,7 +224,7 @@ print(dg["results"]["channels"][0]["alternatives"][0]["transcript"])`}
         an integer speaker. Speech Revolutions accepts the same <code>diarize</code> flag (an
         alias for <code>speaker_labels</code>) and also groups words into{" "}
         <code>result.utterances</code>, so you don&apos;t need to rebuild speaker turns
-        from per-word labels. Zephyr has the lowest pooled diarization error rate of the six models in our benchmark suite: 17.1% against 22.7% for the next best, AssemblyAI STT-3.7 (61 meeting recordings, 0.25 s collar; our production API on 2026-12-05). Deepgram Nova-3 was at 29.7%. See the{" "}
+        from per-word labels. Zephyr has the lowest pooled diarization error rate of the {DER_MODELS_WORD} models in our benchmark suite: {pct1(DER_OURS.pooled)} against {pct1(DER_NEXT.pooled)} for the next best, {DER_NEXT.provider} {DER_NEXT.model} ({DER_RECORDINGS} meeting recordings, 0.25 s collar; our production API on {RUN_ON.ours}). Deepgram Nova-3 was at {pct1(derRow("Deepgram", "Nova-3").pooled)}. See the{" "}
         <Link href="/benchmarks">benchmarks</Link> and the{" "}
         <a href={SITE.landingUrl}>comparison table</a>.
       </p>
